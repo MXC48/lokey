@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Odstrániť všetky zaznamenané štatistiky?"</string>
     <string name="ui_best_speed">"Najlepší výsledok testu rýchlosti"</string>
     <string name="ui_speed_goal" formatted="false">"Na rekord potrebujete 90 % presnosť"</string>
-    <string name="ui_combo">"Séria"</string>
+    <string name="ui_combo">"Séria %1$s"</string>
     <string name="ui_next_goal">"Ďalší cieľ · %1$s"</string>
 </resources>

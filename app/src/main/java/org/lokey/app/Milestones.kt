@@ -9,6 +9,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 
+@android.annotation.SuppressLint("ViewConstructor")
 internal class Milestones(context:Context,saved:Long,private val accent:Int,private val track:Int,muted:Int):LinearLayout(context) {
     private val density=resources.displayMetrics.density
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG)

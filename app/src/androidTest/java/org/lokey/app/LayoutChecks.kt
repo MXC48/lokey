@@ -45,7 +45,7 @@ object LayoutChecks {
         } }
         fun secondary(code:String,index:Int,leftFlick:Boolean=false,shot:String?=null) {
             val rect=android.graphics.Rect()
-            test.runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id(code))!!.getBoundsInParent(rect) }
+            test.runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id(code))!!.boundsIn(view,rect) }
             val start=SystemClock.uptimeMillis();val x=rect.exactCenterX();val y=rect.exactCenterY()
             fun event(action:Int,dx:Float=0f,dy:Float=0f) { test.runOnMainSync {
                 val event=android.view.MotionEvent.obtain(start,SystemClock.uptimeMillis(),action,(x+dx*density).coerceIn(0f,view.width-1f),y+dy*density,0)
@@ -82,7 +82,7 @@ object LayoutChecks {
                 view.measure(View.MeasureSpec.makeMeasureSpec(1080,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED))
                 view.layout(0,0,1080,view.measuredHeight);view.editor(false,"Done",false)
                 check(view.accessibilityNodeProvider.createAccessibilityNodeInfo(43)==null) { "Extra bottom-row key remains" }
-                val bottom=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(40)!!.getBoundsInParent(bottom)
+                val bottom=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(40)!!.boundsIn(view,bottom)
                 check(view.height-bottom.bottom<=6*context.resources.displayMetrics.density) { "Unused keyboard footer remains" }
             }
             val mappings=mapOf("l" to "'\"","k" to ":;","m" to "<>/","p" to "|\\","o" to "=+","9" to "[{","0" to "]}","q" to "`~")
@@ -191,7 +191,7 @@ object LayoutChecks {
                 view.accessibilityNodeProvider.performAction(17,AccessibilityNodeInfo.ACTION_LONG_CLICK,null)
                 check(typed.toString()=="î") { "Detected language: $typed" }
                 view.prediction(emptyList(),FloatArray(26),false,"de");typed.clear()
-                val bounds=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(16)!!.getBoundsInParent(bounds)
+                val bounds=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(16)!!.boundsIn(view,bounds)
                 val down=SystemClock.uptimeMillis();val x=bounds.exactCenterX();val y=bounds.exactCenterY()
                 fun touch(action:Int,at:Float) {
                     val event=android.view.MotionEvent.obtain(down,SystemClock.uptimeMillis(),action,x,at,0)
@@ -549,8 +549,8 @@ object LayoutChecks {
                         check(node(globe)==null)
                         prefs.layout="qwerty";prefs.quickLayouts=listOf("qwerty","cyrillic")
                         open()
-                        await { node(languageKey)?.let { it.isCheckable && !it.isChecked }==true }
-                        action(languageKey);await { Prefs(context).languageSwitchKey && node(languageKey)?.isChecked==true }
+                        await { node(languageKey)?.let { it.isCheckable && !it.checkedState }==true }
+                        action(languageKey);await { Prefs(context).languageSwitchKey && node(languageKey)?.checkedState==true }
                         action("Back to keyboard")
                         fun touchGlobe(held:Boolean=false) {
                             await { node(globe)!=null }
@@ -581,8 +581,8 @@ object LayoutChecks {
                         action(globe);await { prefs.automaticLayout && prefs.layout==derived && node(globe)!=null }
                         prefs.quickLayouts=emptyList()
                         action(globe);await { node(context.tr("Add layout"))!=null }
-                        await { node(languageKey)?.isChecked==true }
-                        action(languageKey);await { !Prefs(context).languageSwitchKey && node(languageKey)?.isChecked==false }
+                        await { node(languageKey)?.checkedState==true }
+                        action(languageKey);await { !Prefs(context).languageSwitchKey && node(languageKey)?.checkedState==false }
                         action("Back to keyboard")
                         await { node("?123")!=null && node(globe)==null }
                         val typed=value()

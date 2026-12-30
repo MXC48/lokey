@@ -6,9 +6,15 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.view.View
 
+@android.annotation.SuppressLint("ViewConstructor")
 class UploadPreview(context:Context,color:Int,upload:()->Unit):View(context) {
     private val pen=Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        this.color=color;style=Paint.Style.STROKE;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND
+        this.color=color;strokeWidth=1.5f;style=Paint.Style.STROKE;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND
+    }
+    private val arrow=Path().apply {
+        moveTo(0f,8f);lineTo(0f,-15f)
+        moveTo(-8f,-7f);lineTo(0f,-15f);lineTo(8f,-7f)
+        moveTo(-17f,5f);lineTo(-17f,17f);lineTo(17f,17f);lineTo(17f,5f)
     }
     init {
         contentDescription=context.tr("Upload your image");isClickable=true;isFocusable=true
@@ -19,13 +25,11 @@ class UploadPreview(context:Context,color:Int,upload:()->Unit):View(context) {
         setMeasuredDimension(width,PresetPreview.thumbnailHeight(width))
     }
     override fun onDraw(canvas:Canvas) {
-        val unit=height/80f;val x=width/2f;val y=height/2f
-        pen.strokeWidth=1.5f*unit
-        canvas.drawLine(x,y+8*unit,x,y-15*unit,pen)
-        val path=Path().apply {
-            moveTo(x-8*unit,y-7*unit);lineTo(x,y-15*unit);lineTo(x+8*unit,y-7*unit)
-            moveTo(x-17*unit,y+5*unit);lineTo(x-17*unit,y+17*unit);lineTo(x+17*unit,y+17*unit);lineTo(x+17*unit,y+5*unit)
-        }
-        canvas.drawPath(path,pen)
+        val unit=height/80f
+        canvas.save()
+        canvas.translate(width/2f,height/2f)
+        canvas.scale(unit,unit)
+        canvas.drawPath(arrow,pen)
+        canvas.restore()
     }
 }

@@ -5,7 +5,8 @@ import java.text.Normalizer
 import java.util.Locale
 import kotlin.math.ln
 
-class Languages(private val context: Context) {
+class Languages(context: Context) {
+    private val assets=context.assets
     data class Entry(val word: String, val count: Long, val folded: String)
     data class Language(val code: String, val name: String, val entries: List<Entry>) {
         val words = entries.associateBy { it.word }
@@ -20,7 +21,7 @@ class Languages(private val context: Context) {
         override fun removeEldestEntry(eldest:MutableMap.MutableEntry<String,Vocabulary>)=size>5
     }
     @Synchronized private fun vocabulary(language:Language):Vocabulary=vocabularies.getOrPut(language.code) {
-        val extra=try { context.assets.open("swipe-words/${language.code}.txt").bufferedReader().useLines { lines ->
+        val extra=try { assets.open("swipe-words/${language.code}.txt").bufferedReader().useLines { lines ->
             lines.map { line ->
                 val first=line.indexOf(' ');val last=line.lastIndexOf(' ')
                 Entry(line.substring(0,first),line.substring(first+1,last).toLong(),line.substring(last+1))
@@ -31,7 +32,7 @@ class Languages(private val context: Context) {
     fun words(language:Language)=vocabulary(language).entries
     fun swipe(language:Language)=vocabulary(language).swipe
     val all = names.map { (code, name) ->
-        val common = context.assets.open("languages/$code.txt").bufferedReader().useLines { lines ->
+        val common = assets.open("languages/$code.txt").bufferedReader().useLines { lines ->
             lines.map { line ->
                 val first = line.indexOf(' '); val last = line.lastIndexOf(' ')
                 Entry(line.substring(0, first), line.substring(first + 1, last).toLong(), line.substring(last + 1))

@@ -235,10 +235,10 @@ class SpeedTestView(context:Context):LinearLayout(context) {
     private fun updateStats() {
         accuracy.text=if(run.index==0) "—" else percent.format(run.accuracy.toInt()/100.0)
         points.text=numbers.format(run.score)
-        position.text=numbers.format(run.index)+" / "+numbers.format(run.passage.length)
+        position.text=context.getString(R.string.speed_position,numbers.format(run.index),numbers.format(run.passage.length))
         progress.progress=run.index
-        combo.text=context.getString(R.string.ui_combo)+" "+numbers.format(run.combo)
-        multiplier.text="×"+numbers.format(run.multiplier)
+        combo.text=context.getString(R.string.ui_combo,numbers.format(run.combo))
+        multiplier.text=context.getString(R.string.speed_multiplier,numbers.format(run.multiplier))
         val filled=if(run.multiplier==4) 10 else run.combo%10
         chain.forEachIndexed { i,segment ->
             (segment.background as GradientDrawable).setColor(if(i<filled) accent else control)
@@ -304,7 +304,7 @@ class SpeedTestView(context:Context):LinearLayout(context) {
         val note=when {
             !run.eligible || record -> null
             !run.qualifies -> context.getString(R.string.ui_speed_goal)
-            best!=null -> context.tr("Personal best %1\$.1f WPM · %2\$d character combo",best.getDouble("wpm"),best.getInt("combo"))
+            best!=null -> context.tr("Personal best %1\$.1f WPM · %2\$d-character combo",best.getDouble("wpm"),best.getInt("combo"))
             else -> null
         }
         if(note!=null) panel.addView(label(note,13f,muted).apply {

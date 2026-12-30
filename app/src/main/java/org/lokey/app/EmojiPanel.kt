@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
 
+@android.annotation.SuppressLint("ViewConstructor")
 internal class EmojiPanel(context:Context,prefs:Prefs,back:()->Unit,insert:(String)->Unit):LinearLayout(context) {
     init {
         val style=ToolStyle(context,prefs)

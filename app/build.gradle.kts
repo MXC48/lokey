@@ -44,10 +44,9 @@ val privacyPolicy=tasks.register("prepareAppNotices") {
 tasks.matching { it.name=="preBuild" }.configureEach { dependsOn(runtimeCredits,privacyPolicy,prepareSwipe,prepareContext) }
 android {
     namespace = "org.lokey.app"
-    sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/runtimeCredits").get().asFile)
-    sourceSets["main"].assets.srcDir(privacyAssets.get().asFile)
-    sourceSets["main"].assets.srcDir(swipeAssets.get().asFile)
-    sourceSets["main"].assets.srcDir(contextAssets.get().asFile)
+    sourceSets["main"].assets.directories += listOf(
+        layout.buildDirectory.dir("generated/runtimeCredits"),privacyAssets,swipeAssets,contextAssets
+    ).map { it.get().asFile.path }
     compileSdk = 37
     ndkVersion = "28.2.13676358"
     providers.gradleProperty("lokeyNdkPath").orNull?.let { ndkPath = it }
@@ -58,6 +57,8 @@ android {
         versionCode = 19
         versionName = "0.1.18"
         testInstrumentationRunner = "org.lokey.app.KeyboardTest"
+        // Lokey ships only the ARM64 inference runtimes.
+        //noinspection ChromeOsAbiSupport
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild { cmake {
             arguments += listOf("-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release",
@@ -87,7 +88,7 @@ android {
         if(signingFile.isFile) signingConfig=signingConfigs.getByName("release")
     } }
     if(hexagonSdk!=null) {
-        sourceSets["main"].jniLibs.srcDir(hexagonOutput.get().asFile)
+        sourceSets["main"].jniLibs.directories += hexagonOutput.get().asFile.path
         packaging.jniLibs { useLegacyPackaging=true;keepDebugSymbols.add("**/libggml-htp-*.so") }
     }
 }

@@ -316,7 +316,7 @@
     <string name="ui_prediction">"预测"</string>
     <string name="ui_prediction_correction">"预测&amp;校正"</string>
     <string name="ui_prediction_and_dictation_running_locally">"预测和听写，本地运行。"</string>
-    <string name="ui_preparing_keycap_image">"正在准备键帽图像..."</string>
+    <string name="ui_preparing_keycap_image">"正在准备键帽图像…"</string>
     <string name="ui_preset_name">"预设名称"</string>
     <string name="ui_primary_function">"主要功能"</string>
     <string name="ui_primary_text">"主要文本"</string>
@@ -455,7 +455,7 @@
     <string name="ui_unsupported_short_mp3">"不支持短MP3"</string>
     <string name="ui_upload_your_image">"上传您的图像"</string>
     <string name="ui_upstream_project">"上游项目"</string>
-    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"使用1-8行，每行1-24个键盘按键"</string>
+    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"使用1–8行，每行1–24个键盘按键"</string>
     <string name="ui_use_automatic">"使用自动"</string>
     <string name="ui_use_keyboard_without_downloading">"使用键盘无需下载"</string>
     <string name="ui_use_model">"使用型号"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"要删除所有已记录的统计数据吗？"</string>
     <string name="ui_best_speed">"最佳测速成绩"</string>
     <string name="ui_speed_goal" formatted="false">"准确率达到 90% 即可创纪录"</string>
-    <string name="ui_combo">"连击"</string>
+    <string name="ui_combo">"连击 %1$s"</string>
     <string name="ui_next_goal">"下个目标 · %1$s"</string>
 </resources>

@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"Descărcarea eșuată · "</string>
     <string name="ui_download_models">"Descărcați modele"</string>
     <string name="ui_download_status_1_s">"Starea descărcării: %1$s"</string>
-    <string name="ui_downloading">"Se descarcă..."</string>
+    <string name="ui_downloading">"Se descarcă…"</string>
     <string name="ui_drag_to_resize_1_s">"Trageți pentru a redimensiona · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"Aruncă la sfârșitul rândului %1$s"</string>
     <string name="ui_every_character_counts">"FIECARE PERSONAJ CONTEAZA."</string>
@@ -316,7 +316,7 @@
     <string name="ui_prediction">"Previziune"</string>
     <string name="ui_prediction_correction">"Previziune și corectare"</string>
     <string name="ui_prediction_and_dictation_running_locally">"Predicție și dictare, rulând local."</string>
-    <string name="ui_preparing_keycap_image">"Se pregătește imaginea tastelor..."</string>
+    <string name="ui_preparing_keycap_image">"Se pregătește imaginea tastelor…"</string>
     <string name="ui_preset_name">"Nume presetat"</string>
     <string name="ui_primary_function">"Funcția primară"</string>
     <string name="ui_primary_text">"Textul principal"</string>
@@ -425,11 +425,11 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Atingeți tastele de la tastatură pentru a compara apăsarea și revenirea."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Personaje tradiționale; tonuri opționale Jyutping sau coduri de formă"</string>
     <string name="ui_transcribing">"Transscriere"</string>
-    <string name="ui_transcribing_on_device">"Se transcrie pe dispozitiv..."</string>
+    <string name="ui_transcribing_on_device">"Se transcrie pe dispozitiv…"</string>
     <string name="ui_transcription_failed">"Transcrierea a eșuat"</string>
     <string name="ui_translate">"Tradu"</string>
     <string name="ui_translate_to">"Tradu în"</string>
-    <string name="ui_translating">"Se traduce..."</string>
+    <string name="ui_translating">"Se traduce…"</string>
     <string name="ui_translation_appears_in_your_app">"Traducerea apare în aplicație"</string>
     <string name="ui_translation_failed_try_again">"Traducerea a eșuat. Încearcă din nou."</string>
     <string name="ui_translation_is_too_long">"Traducerea este prea lungă"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Ștergi toate statisticile înregistrate?"</string>
     <string name="ui_best_speed">"Cel mai bun test de viteză"</string>
     <string name="ui_speed_goal" formatted="false">"Ai nevoie de 90% precizie pentru un record"</string>
-    <string name="ui_combo">"Serie"</string>
+    <string name="ui_combo">"Serie %1$s"</string>
     <string name="ui_next_goal">"Următorul obiectiv · %1$s"</string>
 </resources>

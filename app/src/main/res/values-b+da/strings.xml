@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"Download mislykkedes · "</string>
     <string name="ui_download_models">"Download modeller"</string>
     <string name="ui_download_status_1_s">"Downloadstatus: %1$s"</string>
-    <string name="ui_downloading">"Downloader..."</string>
+    <string name="ui_downloading">"Downloader…"</string>
     <string name="ui_drag_to_resize_1_s">"Træk for at ændre størrelse · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"Drop i slutningen af ​​rækken %1$s"</string>
     <string name="ui_every_character_counts">"HVER KARAKTER TÆLLER."</string>
@@ -316,7 +316,7 @@
     <string name="ui_prediction">"Forudsigelse"</string>
     <string name="ui_prediction_correction">"Forudsigelse og korrektion"</string>
     <string name="ui_prediction_and_dictation_running_locally">"Forudsigelse og diktering, kører lokalt."</string>
-    <string name="ui_preparing_keycap_image">"Forbereder tastaturbillede..."</string>
+    <string name="ui_preparing_keycap_image">"Forbereder tastaturbillede…"</string>
     <string name="ui_preset_name">"Forudindstillet navn"</string>
     <string name="ui_primary_function">"Primær funktion"</string>
     <string name="ui_primary_text">"Primær tekst"</string>
@@ -425,11 +425,11 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Tryk på tastaturtasterne for at sammenligne tryk og vend tilbage."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Traditionelle karakterer; valgfri Jyutping toner eller formkoder"</string>
     <string name="ui_transcribing">"Transskribering"</string>
-    <string name="ui_transcribing_on_device">"Transskriberer på enhed..."</string>
+    <string name="ui_transcribing_on_device">"Transskriberer på enhed…"</string>
     <string name="ui_transcription_failed">"Transskription mislykkedes"</string>
     <string name="ui_translate">"Oversæt"</string>
     <string name="ui_translate_to">"Oversæt til"</string>
-    <string name="ui_translating">"Oversætter..."</string>
+    <string name="ui_translating">"Oversætter…"</string>
     <string name="ui_translation_appears_in_your_app">"Oversættelse vises i din app"</string>
     <string name="ui_translation_failed_try_again">"Oversættelse mislykkedes. Prøv igen."</string>
     <string name="ui_translation_is_too_long">"Oversættelsen er for lang"</string>
@@ -455,7 +455,7 @@
     <string name="ui_unsupported_short_mp3">"Ikke-understøttet kort MP3"</string>
     <string name="ui_upload_your_image">"Upload dit billede"</string>
     <string name="ui_upstream_project">"Upstream projekt"</string>
-    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"Brug 1-8 rækker med 1-24 tastaturtaster pr. række"</string>
+    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"Brug 1–8 rækker med 1–24 tastaturtaster pr. række"</string>
     <string name="ui_use_automatic">"Brug automatisk"</string>
     <string name="ui_use_keyboard_without_downloading">"Brug tastatur uden at downloade"</string>
     <string name="ui_use_model">"Brug model"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Slet alle registrerede statistikker?"</string>
     <string name="ui_best_speed">"Bedste hastighedstest"</string>
     <string name="ui_speed_goal" formatted="false">"Opnå 90 % præcision for at sætte rekord"</string>
-    <string name="ui_combo">"Serie"</string>
+    <string name="ui_combo">"Serie %1$s"</string>
     <string name="ui_next_goal">"Næste mål · %1$s"</string>
 </resources>

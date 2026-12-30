@@ -10,6 +10,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.*
 
+@android.annotation.SuppressLint("ViewConstructor")
 class LayoutPreview(context:Context,private val prefs:Prefs,private val selected:()->KeyboardLayouts.Layout):View(context) {
     private val pen=Paint(Paint.ANTI_ALIAS_FLAG)
     private fun dp(value:Float)=value*resources.displayMetrics.density
@@ -40,6 +41,7 @@ class LayoutPreview(context:Context,private val prefs:Prefs,private val selected
     }
 }
 
+@android.annotation.SuppressLint("ViewConstructor")
 class LayoutPicker(context:Context,private val prefs:Prefs,private val automaticChoice:Boolean=true,private val selected:()->Unit={}):LinearLayout(context) {
     private val ink=if(prefs.appLight) 0xff1c1d1e.toInt() else 0xfff5f0e7.toInt()
     private val muted=if(prefs.appLight) 0xff6e6f6c.toInt() else 0xffa0a19e.toInt()
@@ -49,8 +51,8 @@ class LayoutPicker(context:Context,private val prefs:Prefs,private val automatic
     private val checkmarks=HashMap<String,TextView>()
     private val variants=LinearLayout(context).apply { orientation=VERTICAL }
     private val custom=LinearLayout(context).apply { orientation=VERTICAL }
-    private lateinit var automatic:LinearLayout
-    private lateinit var autoCheck:TextView
+    private val automatic:LinearLayout
+    private val autoCheck:TextView
     private fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
     private fun text(value:String,size:Float=14f,color:Int=ink)=TextView(context).apply { text=value;textSize=size;setTextColor(color) }
     private fun shape(checked:Boolean)=GradientDrawable().apply { setColor(surface);cornerRadius=dp(14).toFloat();setStroke(dp(1),if(checked) accent else surface) }

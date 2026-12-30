@@ -18,6 +18,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.InputType
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.*
@@ -99,10 +100,13 @@ class MainActivity : Activity() {
         background = shape(surface); setPadding(dp(20), dp(20), dp(20), dp(20))
         content.addView(this, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
     }
-    private fun button(label: String, primary: Boolean = false, icon:FeelIcon.Kind?=null, action: () -> Unit): TextView = text(label, 14f, if (primary) bg else ink, true).apply {
+    private fun button(label:String,primary:Boolean=false,icon:FeelIcon.Kind?=null,action:()->Unit) =
+        TextView(this).apply { styleButton(label,primary,icon); setOnClickListener { action() } }
+    private fun TextView.styleButton(label:String,primary:Boolean=false,icon:FeelIcon.Kind?=null) {
+        text=label;textSize=14f;setTextColor(if(primary) bg else ink);typeface=Typeface.create("sans-serif",Typeface.BOLD)
         gravity = Gravity.CENTER; background = shape(if (primary) accent else control, 13)
         if(icon!=null) { setFeelIcon(icon,if(primary) bg else accent);gravity=Gravity.START or Gravity.CENTER_VERTICAL }
-        setPadding(dp(18), dp(15), dp(18), dp(15)); isClickable = true; setOnClickListener { action() }
+        setPadding(dp(18), dp(15), dp(18), dp(15)); isClickable = true
         isSoundEffectsEnabled = false; isHapticFeedbackEnabled = false
     }
     private fun navigateUp() { parentPage?.let { show(it) } }
@@ -443,14 +447,23 @@ class MainActivity : Activity() {
         tryBox.addView(text(tr("Touch the keys to compare press and return."), 12f, muted))
         val pads = LinearLayout(this)
         listOf("A" to "a", "S" to "s", tr("Space") to "space", "↵" to "enter").forEach { (label, key) ->
-            pads.addView(button(label) { }.apply {
-                setOnTouchListener { _, event ->
-                    when (event.actionMasked) {
-                        android.view.MotionEvent.ACTION_DOWN -> { feedback?.tap(key, true); alpha = .65f; true }
-                        android.view.MotionEvent.ACTION_UP -> { feedback?.tap(key, false); alpha = 1f; performClick(); true }
-                        android.view.MotionEvent.ACTION_CANCEL -> { alpha = 1f; true }
-                        else -> true
+            pads.addView(object:TextView(this) {
+                init { styleButton(label);isFocusable=true }
+                override fun onTouchEvent(event:MotionEvent):Boolean {
+                    when(event.actionMasked) {
+                        MotionEvent.ACTION_DOWN -> { isPressed=true;alpha=.65f;feedback?.tap(key,true) }
+                        MotionEvent.ACTION_UP -> performClick()
+                        MotionEvent.ACTION_CANCEL -> { isPressed=false;alpha=1f }
                     }
+                    return true
+                }
+                override fun performClick():Boolean {
+                    // Accessibility clicks arrive without a touch down.
+                    if(!isPressed) feedback?.tap(key,true)
+                    feedback?.tap(key,false)
+                    isPressed=false;alpha=1f
+                    super.performClick()
+                    return true
                 }
             }, LinearLayout.LayoutParams(0, dp(56), if (key == "space") 1.7f else 1f).apply { setMargins(dp(2), dp(12), dp(2), 0) })
         }
@@ -515,7 +528,7 @@ class MainActivity : Activity() {
             background=shape(KeyboardTheme.colors(prefs).background,14)
             clipToOutline=true
             importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
-            setOnTouchListener { _,_ -> true }
+            isEnabled=false
             prediction(listOf("you","your","you're"),FloatArray(26),false)
         }
         settingsGroup().apply {
@@ -780,7 +793,7 @@ class MainActivity : Activity() {
             if(language.tag!=current) {
                 language.tag=current
                 val name=tr(current.name)
-                language.text=current.flag()+"  "+name
+                language.text=getString(R.string.flag_label,current.flag(),name)
                 if(Build.VERSION.SDK_INT>=30) language.stateDescription=name
             }
         }
@@ -1105,7 +1118,7 @@ class MainActivity : Activity() {
         val color=KeyboardTheme.ink(accent)
         val best=SpeedTestView.personalBest(this,SpeedPassages.selected(this,prefs).id,prefs.currentLayout.id)
         val detail=if(best==null) getString(R.string.ui_speed_goal) else
-            tr("Personal best %1\$.1f WPM · %2\$d character combo",best.getDouble("wpm"),best.getInt("combo"))
+            tr("Personal best %1\$.1f WPM · %2\$d-character combo",best.getDouble("wpm"),best.getInt("combo"))
         val launch=LinearLayout(this).apply {
             gravity=Gravity.CENTER_VERTICAL
             setPadding(dp(14),dp(12),dp(14),dp(12))

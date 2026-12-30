@@ -10,6 +10,8 @@ root=Path(__file__).resolve().parents[1]
 res=root/'app/src/main/res'
 android='{http://schemas.android.com/apk/res/android}'
 codes=[row.attrib[android+'name'] for row in ET.parse(res/'xml/locales_config.xml').getroot()]
+# Android resources use the legacy Indonesian code. The catalog uses BCP 47.
+codes=['id' if code=='in' else code for code in codes]
 catalog=(root/'app/src/main/java/org/lokey/app/LanguageLayouts.kt').read_text()
 supported=set(re.findall(r'"[^"\n]+" to Mapping\("([^"\n]+)"',catalog))
 assert len(supported)==39 and set(codes)==supported|{'zh-Hant'},'Locale configuration differs from the 39-language catalog'
@@ -17,7 +19,7 @@ assert len(codes)==len(set(codes))
 format=re.compile(r'%%|%\d+\$(?:\.\d+)?[sdf]')
 
 def strings(path):
-    rows=[row for source in sorted(path.parent.glob('*.xml')) for row in ET.parse(source).getroot().findall('string')]
+    rows=[row for source in sorted(path.parent.glob('*.xml')) for row in ET.parse(source).getroot().findall('string') if row.get('translatable')!='false']
     assert len(rows)==len({row.attrib['name'] for row in rows}),f'Duplicate resource in {path}'
     def decode(value):
         if value.startswith('"') and value.endswith('"'):value=value[1:-1]

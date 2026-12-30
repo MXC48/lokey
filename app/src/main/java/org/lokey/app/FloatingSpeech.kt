@@ -18,6 +18,7 @@ import android.widget.LinearLayout
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
+@android.annotation.SuppressLint("ViewConstructor")
 class SpeechControls(context:Context,private val prefs:Prefs,private val start:()->Unit,private val stop:()->Unit,private val pause:(Boolean)->Unit):LinearLayout(context) {
     private var recording=false
     private var processing=false
@@ -71,7 +72,9 @@ class FloatingSpeech(private val context:Context,private val prefs:Prefs,start:(
     internal val controls by lazy { SpeechControls(windowContext,prefs,start,stop,pause).apply { gesture={ drag(it) } } }
     private val params=WindowManager.LayoutParams(-2,-2,WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,PixelFormat.TRANSLUCENT).apply {
-        gravity=Gravity.TOP or Gravity.LEFT;softInputMode=WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+        // Drag positions use raw screen coordinates in every locale.
+        gravity=Gravity.getAbsoluteGravity(Gravity.TOP or Gravity.START,View.LAYOUT_DIRECTION_LTR)
+        softInputMode=WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
         title="Lokey speech"
     }
     private val area=Rect()
@@ -93,7 +96,9 @@ class FloatingSpeech(private val context:Context,private val prefs:Prefs,start:(
             val safe=metrics.windowInsets.getInsetsIgnoringVisibility(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
             area.set(metrics.bounds.left+safe.left,metrics.bounds.top+safe.top,metrics.bounds.right-safe.right,metrics.bounds.bottom-safe.bottom)
         } else {
-            val metrics=android.util.DisplayMetrics();manager.defaultDisplay.getRealMetrics(metrics)
+            val metrics=android.util.DisplayMetrics()
+            @Suppress("DEPRECATION")
+            manager.defaultDisplay.getRealMetrics(metrics)
             area.set(0,dp(24),metrics.widthPixels,metrics.heightPixels-dp(24))
         }
         if(keyboardTop>area.top) area.bottom=minOf(area.bottom,keyboardTop)

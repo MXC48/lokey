@@ -90,8 +90,9 @@ class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null):D
         panel.addView(header)
         if(preview!=null) panel.addView(preview,LinearLayout.LayoutParams(-1,-2))
         val scroll=object:ScrollView(context) {
+            private val frame=Rect()
             override fun onMeasure(widthSpec:Int,heightSpec:Int) {
-                val frame=Rect();window?.decorView?.getWindowVisibleDisplayFrame(frame)
+                window?.decorView?.getWindowVisibleDisplayFrame(frame)
                 val available=(if(frame.height()>0) frame.height() else resources.displayMetrics.heightPixels)-dp(150)-(preview?.measuredHeight ?: 0)
                 val limit=if(MeasureSpec.getMode(heightSpec)==MeasureSpec.UNSPECIFIED) available else minOf(available,MeasureSpec.getSize(heightSpec)-dp(64))
                 super.onMeasure(widthSpec,MeasureSpec.makeMeasureSpec(minOf(dp(560),limit.coerceAtLeast(dp(100))),MeasureSpec.AT_MOST))
@@ -105,7 +106,9 @@ class EditorSheet(context:Context,prefs:Prefs,title:String,preview:View?=null):D
             setBackgroundDrawable(ColorDrawable(android.graphics.Color.TRANSPARENT));setGravity(Gravity.BOTTOM)
             addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
             attributes=attributes.apply { dimAmount=.5f }
-            setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+            val adjust=if(android.os.Build.VERSION.SDK_INT>=30) WindowManager.LayoutParams.SOFT_INPUT_ADJUST_UNSPECIFIED
+                else @Suppress("DEPRECATION") WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+            setSoftInputMode(adjust or WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         }
     }
     override fun show() { super.show();window?.setLayout(-1,-2) }

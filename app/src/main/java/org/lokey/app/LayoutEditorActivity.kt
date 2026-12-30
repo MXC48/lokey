@@ -323,13 +323,15 @@ class LayoutEditorActivity:AppScreen() {
         box.addView(sheet.text(tr("Symbols, emoji, or text. Flick up for the first choice."),12f,sheet.muted).apply { setPadding(0,dp(6),0,dp(10)) })
         val widthRow=LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL }
         widthRow.addView(sheet.text(tr("Key width"),13f,sheet.muted),LinearLayout.LayoutParams(0,-2,1f))
-        val widthLabel=sheet.text("${key.width}×",13f);widthRow.addView(widthLabel);box.addView(widthRow)
+        val widths=java.text.NumberFormat.getNumberInstance(uiLocale()).apply { minimumFractionDigits=1 }
+        fun widthText(value:Float)=getString(R.string.key_width_factor,widths.format(value))
+        val widthLabel=sheet.text(widthText(key.width),13f);widthRow.addView(widthLabel);box.addView(widthRow)
         var width=key.width
         box.addView(SeekBar(this).apply {
             max=30;progress=((key.width-.5f)*4).toInt();contentDescription=tr("Key width")
             progressTintList=android.content.res.ColorStateList.valueOf(sheet.accent);thumbTintList=android.content.res.ColorStateList.valueOf(sheet.accent)
             setOnSeekBarChangeListener(object:SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(bar:SeekBar,value:Int,user:Boolean) { if(user) { width=.5f+value*.25f;widthLabel.text="${width}×" } }
+                override fun onProgressChanged(bar:SeekBar,value:Int,user:Boolean) { if(user) { width=.5f+value*.25f;widthLabel.text=widthText(width) } }
                 override fun onStartTrackingTouch(bar:SeekBar) { }
                 override fun onStopTrackingTouch(bar:SeekBar) { }
             })

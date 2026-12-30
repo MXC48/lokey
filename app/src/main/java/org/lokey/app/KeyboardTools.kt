@@ -67,6 +67,7 @@ object ToolIcons {
         canvas.restore()
     }
 }
+@android.annotation.SuppressLint("ViewConstructor")
 class ToolButton(context:Context,private val icon:String,label:String,private val color:Int,action:()->Unit):View(context) {
     init { contentDescription=label;isClickable=true;isFocusable=true;isSoundEffectsEnabled=false;setOnClickListener { action() } }
     override fun onDraw(canvas:Canvas) {
@@ -83,6 +84,7 @@ class ToolStyle(val context:Context,prefs:Prefs) {
     fun shape(color:Int)=GradientDrawable().apply { setColor(color);cornerRadius=dp(10).toFloat() }
     fun action(value:String,run:()->Unit)=text(value,13f,colors.accent).apply { gravity=Gravity.CENTER;minHeight=dp(44);isClickable=true;isFocusable=true;isSoundEffectsEnabled=false;setOnClickListener { run() } }
 }
+@android.annotation.SuppressLint("ViewConstructor")
 class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,target:()->Unit,close:()->Unit,retry:()->Unit):LinearLayout(context) {
     private val style=ToolStyle(context,prefs)
     private val language=style.action(context.tr("Auto → %1\$s",context.tr(prefs.translationTarget)),target).apply { maxLines=1;ellipsize=android.text.TextUtils.TruncateAt.END;contentDescription=context.tr("Choose translation language") }
@@ -112,6 +114,7 @@ class TranslationBar(context:Context,prefs:Prefs,editor:LocalEditor,target:()->U
         retryButton.visibility=if(result.error!=null) VISIBLE else GONE
     }
 }
+@android.annotation.SuppressLint("ViewConstructor")
 class ClipboardPanel(context:Context,prefs:Prefs,private val history:ClipboardHistory,close:()->Unit,paste:(String)->Unit):LinearLayout(context) {
     private val pasteAction=paste
     private val style=ToolStyle(context,prefs)
@@ -147,6 +150,7 @@ class ClipboardPanel(context:Context,prefs:Prefs,private val history:ClipboardHi
         scroll.post { scroll.scrollTo(0,y) }
     }
 }
+@android.annotation.SuppressLint("ViewConstructor")
 class TranslationLanguages(context:Context,prefs:Prefs,close:()->Unit,private val selected:(String)->Unit):LinearLayout(context) {
     val search=LocalEditor(context)
     private val style=ToolStyle(context,prefs)
@@ -155,7 +159,11 @@ class TranslationLanguages(context:Context,prefs:Prefs,close:()->Unit,private va
     private var filtered=languages
     private val adapter=object:ArrayAdapter<String>(context,android.R.layout.simple_list_item_1,ArrayList(languages)) {
         override fun getView(position:Int,convertView:View?,parent:ViewGroup):View = (super.getView(position,convertView,parent) as TextView).apply {
-            val name=getItem(position)!!;text=context.tr(name)+if(name==prefs.translationTarget) "  ✓" else "";textSize=15f;setTextColor(style.colors.ink);setBackgroundColor(style.colors.background)
+            val name=getItem(position)!!
+            val label=context.tr(name)
+            isSelected=name==prefs.translationTarget
+            text=if(isSelected) context.getString(R.string.selected_language,label) else label
+            textSize=15f;setTextColor(style.colors.ink);setBackgroundColor(style.colors.background)
         }
     }
     init {

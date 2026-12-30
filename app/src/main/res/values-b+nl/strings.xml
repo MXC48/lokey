@@ -316,7 +316,7 @@
     <string name="ui_prediction">"Voorspelling"</string>
     <string name="ui_prediction_correction">"Voorspelling en correctie"</string>
     <string name="ui_prediction_and_dictation_running_locally">"Voorspelling en dictaat, lokaal uitgevoerd."</string>
-    <string name="ui_preparing_keycap_image">"Keycap-afbeelding voorbereiden..."</string>
+    <string name="ui_preparing_keycap_image">"Keycap-afbeelding voorbereiden…"</string>
     <string name="ui_preset_name">"Voorkeuzenaam"</string>
     <string name="ui_primary_function">"Primaire functie"</string>
     <string name="ui_primary_text">"Primaire tekst"</string>
@@ -425,7 +425,7 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Raak de toetsenbordtoetsen aan om het indrukken en het teruggaan te vergelijken."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Traditionele karakters; optionele Jyutping-tonen of vormcodes"</string>
     <string name="ui_transcribing">"Transcriberen"</string>
-    <string name="ui_transcribing_on_device">"Transcriberen op apparaat..."</string>
+    <string name="ui_transcribing_on_device">"Transcriberen op apparaat…"</string>
     <string name="ui_transcription_failed">"Transcriptie is mislukt"</string>
     <string name="ui_translate">"Vertaal"</string>
     <string name="ui_translate_to">"Vertalen naar"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Alle opgeslagen statistieken verwijderen?"</string>
     <string name="ui_best_speed">"Beste snelheidstest"</string>
     <string name="ui_speed_goal" formatted="false">"Haal 90% nauwkeurigheid voor een record"</string>
-    <string name="ui_combo">"Reeks"</string>
+    <string name="ui_combo">"Reeks %1$s"</string>
     <string name="ui_next_goal">"Volgend doel · %1$s"</string>
 </resources>

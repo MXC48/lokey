@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Poistetaanko kaikki tallennetut tilastot?"</string>
     <string name="ui_best_speed">"Paras nopeustulos"</string>
     <string name="ui_speed_goal" formatted="false">"Ennätys vaatii 90 % tarkkuuden"</string>
-    <string name="ui_combo">"Sarja"</string>
+    <string name="ui_combo">"Sarja %1$s"</string>
     <string name="ui_next_goal">"Seuraava tavoite · %1$s"</string>
 </resources>

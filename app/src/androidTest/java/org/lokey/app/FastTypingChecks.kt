@@ -165,9 +165,9 @@ object FastTypingChecks {
                 val menu=view.accessibilityNodeProvider.createAccessibilityNodeInfo(2000)!!
                 check(menu.contentDescription==context.tr("Translate"))
                 val menuBounds=android.graphics.Rect()
-                menu.getBoundsInParent(menuBounds)
+                menu.boundsIn(view,menuBounds)
                 val secondRow=android.graphics.Rect()
-                view.accessibilityNodeProvider.createAccessibilityNodeInfo(2003)!!.getBoundsInParent(secondRow)
+                view.accessibilityNodeProvider.createAccessibilityNodeInfo(2003)!!.boundsIn(view,secondRow)
                 val tools=keys.first { it.code=="symbols" }.rect
                 check(menuBounds.left<tools.right && menuBounds.bottom<secondRow.top && secondRow.bottom<=tools.top)
                 event(MotionEvent.ACTION_DOWN,' ');event(MotionEvent.ACTION_UP,' ')
@@ -187,7 +187,7 @@ object FastTypingChecks {
                 commands.clear()
                 for(ch in "dbefcmst#") {
                     openTools()
-                    view.accessibilityNodeProvider.createAccessibilityNodeInfo(2000)!!.getBoundsInParent(menuBounds)
+                    view.accessibilityNodeProvider.createAccessibilityNodeInfo(2000)!!.boundsIn(view,menuBounds)
                     check(menuBounds.bottom<=keys.minOf { it.rect.top }+1)
                     event(MotionEvent.ACTION_DOWN,ch);event(MotionEvent.ACTION_UP,ch)
                 }
@@ -223,14 +223,14 @@ object FastTypingChecks {
         try {
             val prefs=Prefs(sandbox).apply { autocorrect=true }
             val warm=CountDownLatch(2)
-            test.runOnMainSync { engine=Prediction(sandbox,prefs);engine!!.request("See you ") { warm.countDown() } }
+            test.runOnMainSync { engine=Prediction(sandbox,prefs);engine.request("See you ") { warm.countDown() } }
             check(warm.await(15,TimeUnit.SECONDS))
             val done=CountDownLatch(2)
             test.runOnMainSync {
                 var synchronous=false
                 engine!!.request("See you tom") { synchronous=true;error("Superseded prediction was delivered") }
                 check(!synchronous) { "Warm local prediction ran on the touch dispatch thread" }
-                engine!!.request("See you tomo") { check(it.before=="See you tomo");done.countDown() }
+                engine.request("See you tomo") { check(it.before=="See you tomo");done.countDown() }
             }
             check(done.await(15,TimeUnit.SECONDS))
         } finally {
@@ -331,7 +331,7 @@ object FastTypingChecks {
                 }
                 fun tap(label:String) {
                     val bounds=android.graphics.Rect()
-                    nodes.createAccessibilityNodeInfo(button(label))!!.getBoundsInParent(bounds)
+                    nodes.createAccessibilityNodeInfo(button(label))!!.boundsIn(view,bounds)
                     val now=SystemClock.uptimeMillis()
                     for(action in listOf(MotionEvent.ACTION_DOWN,MotionEvent.ACTION_UP)) {
                         val event=MotionEvent.obtain(now,now,action,bounds.exactCenterX(),bounds.exactCenterY(),0)
@@ -341,7 +341,7 @@ object FastTypingChecks {
                 check(button(context.tr("Enter"))>button("Tab"))
                 events.clear()
                 tap("Esc");tap("Tab");tap("Ctrl")
-                check(nodes.createAccessibilityNodeInfo(button("Ctrl"))!!.isChecked)
+                check(nodes.createAccessibilityNodeInfo(button("Ctrl"))!!.checkedState)
                 tap("c");tap("←");tap("↓");tap("↑");tap("→")
                 val codes=listOf(KeyEvent.KEYCODE_ESCAPE,KeyEvent.KEYCODE_TAB,KeyEvent.KEYCODE_C,
                     KeyEvent.KEYCODE_DPAD_LEFT,KeyEvent.KEYCODE_DPAD_DOWN,KeyEvent.KEYCODE_DPAD_UP,KeyEvent.KEYCODE_DPAD_RIGHT)

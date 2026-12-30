@@ -9,9 +9,9 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.style.BackgroundColorSpan
 import android.text.style.ForegroundColorSpan
-import android.view.MotionEvent
 import android.widget.EditText
 
+@android.annotation.SuppressLint("ViewConstructor")
 open class SpeedEditor(context:Context,private val passage:String,private val ink:Int,private val accent:Int):EditText(context) {
     private var shown:String?=null
     private var available=0
@@ -72,14 +72,10 @@ open class SpeedEditor(context:Context,private val passage:String,private val in
         }
         canvas.restore()
     }
-    override fun onTouchEvent(event:MotionEvent):Boolean {
-        val handled=super.onTouchEvent(event)
-        if(event.actionMasked==MotionEvent.ACTION_UP) layoutText()?.let { lines ->
-            val line=lines.getLineForVertical((event.y+scrollY-compoundPaddingTop).toInt())
-            val offset=lines.getOffsetForHorizontal(line,event.x+scrollX-compoundPaddingLeft)
-            setSelection(offset.coerceIn(0,text.length))
-        }
-        return handled
+    override fun getOffsetForPosition(x:Float,y:Float):Int {
+        val lines=layoutText() ?: return super.getOffsetForPosition(x,y)
+        val line=lines.getLineForVertical((y+scrollY-compoundPaddingTop).toInt())
+        return lines.getOffsetForHorizontal(line,x+scrollX-compoundPaddingLeft).coerceIn(0,text.length)
     }
     override fun onSelectionChanged(start:Int,end:Int) {
         super.onSelectionChanged(start,end);cursorOn=true

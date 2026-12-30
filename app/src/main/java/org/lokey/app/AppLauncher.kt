@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Typeface
 import android.net.Uri
+import android.os.Build
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.View
@@ -17,13 +18,16 @@ internal enum class AppShortcut(val key:String,val command:String,val label:Int,
     Search("d","apps",R.string.ui_search_apps),
     Browser("b","browser",R.string.ui_browser,Intent.CATEGORY_APP_BROWSER),
     Email("e","email",R.string.ui_email,Intent.CATEGORY_APP_EMAIL),
-    Files("f","files",R.string.ui_files,Intent.CATEGORY_APP_FILES),
+    Files("f","files",R.string.ui_files),
     Calendar("c","calendar",R.string.ui_calendar,Intent.CATEGORY_APP_CALENDAR),
     Maps("m","maps",R.string.ui_maps,Intent.CATEGORY_APP_MAPS),
     Messages("s","messages",R.string.ui_messages,Intent.CATEGORY_APP_MESSAGING),
     Terminal("t","terminal",R.string.ui_terminal);
 
     fun intent(pm:PackageManager):Intent? {
+        if(this==Files) return if(Build.VERSION.SDK_INT>=29)
+            Intent.makeMainSelectorActivity(Intent.ACTION_MAIN,Intent.CATEGORY_APP_FILES)
+        else pm.getLaunchIntentForPackage("com.android.documentsui")
         if(this==Terminal) {
             val query=Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(oma)
             val activity=pm.queryIntentActivities(query,0).firstOrNull {
@@ -60,6 +64,7 @@ internal fun appRank(name:String,query:String):Int {
     return 3
 }
 
+@android.annotation.SuppressLint("ViewConstructor")
 internal class AppLauncher(context:Context,prefs:Prefs,
                           private val launch:(ComponentName)->Unit):LinearLayout(context) {
     private class App(val id:ComponentName,val name:String) {
@@ -76,7 +81,7 @@ internal class AppLauncher(context:Context,prefs:Prefs,
         layoutDirection=LAYOUT_DIRECTION_LTR
         isHorizontalScrollBarEnabled=false
         setPadding(style.dp(5),0,style.dp(4),style.dp(5))
-        addView(shortcuts,FrameLayout.LayoutParams(-2,-1,Gravity.LEFT))
+        addView(shortcuts,FrameLayout.LayoutParams(-2,-1,Gravity.START))
     }
     private var apps=emptyList<App>()
     private var matches=emptyList<App>()

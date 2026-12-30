@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"Preuzimanje nije uspjelo · "</string>
     <string name="ui_download_models">"Preuzmite modele"</string>
     <string name="ui_download_status_1_s">"Status preuzimanja: %1$s"</string>
-    <string name="ui_downloading">"Preuzimanje..."</string>
+    <string name="ui_downloading">"Preuzimanje…"</string>
     <string name="ui_drag_to_resize_1_s">"Povucite za promjenu veličine · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"Ispuštanje na kraju retka %1$s"</string>
     <string name="ui_every_character_counts">"SVAKI KARAKTER JE BITAN."</string>
@@ -429,7 +429,7 @@
     <string name="ui_transcription_failed">"Transkripcija nije uspjela"</string>
     <string name="ui_translate">"Prevedi"</string>
     <string name="ui_translate_to">"Prevedi na"</string>
-    <string name="ui_translating">"Prevođenje..."</string>
+    <string name="ui_translating">"Prevođenje…"</string>
     <string name="ui_translation_appears_in_your_app">"Prijevod se pojavljuje u vašoj aplikaciji"</string>
     <string name="ui_translation_failed_try_again">"Prijevod nije uspio. Pokušajte ponovno."</string>
     <string name="ui_translation_is_too_long">"Prijevod je predug"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Izbrisati sve zabilježene statistike?"</string>
     <string name="ui_best_speed">"Najbolji rezultat testa brzine"</string>
     <string name="ui_speed_goal" formatted="false">"Za rekord treba 90% točnosti"</string>
-    <string name="ui_combo">"Niz"</string>
+    <string name="ui_combo">"Niz %1$s"</string>
     <string name="ui_next_goal">"Sljedeći cilj · %1$s"</string>
 </resources>

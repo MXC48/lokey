@@ -316,7 +316,7 @@
     <string name="ui_prediction">"Predicción"</string>
     <string name="ui_prediction_correction">"Predicción y corrección"</string>
     <string name="ui_prediction_and_dictation_running_locally">"Predicción y dictado, ejecutándose localmente."</string>
-    <string name="ui_preparing_keycap_image">"Preparando la imagen de la tecla..."</string>
+    <string name="ui_preparing_keycap_image">"Preparando la imagen de la tecla…"</string>
     <string name="ui_preset_name">"Nombre preestablecido"</string>
     <string name="ui_primary_function">"Función primaria"</string>
     <string name="ui_primary_text">"Texto primario"</string>
@@ -425,7 +425,7 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Toque las teclas del teclado para comparar presionar y regresar."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Personajes tradicionales; tonos Jyutping opcionales o códigos de forma"</string>
     <string name="ui_transcribing">"Transcripción"</string>
-    <string name="ui_transcribing_on_device">"Transcripción en el dispositivo..."</string>
+    <string name="ui_transcribing_on_device">"Transcripción en el dispositivo…"</string>
     <string name="ui_transcription_failed">"La transcripción falló"</string>
     <string name="ui_translate">"Traducir"</string>
     <string name="ui_translate_to">"Traducir a"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"¿Eliminar todas las estadísticas registradas?"</string>
     <string name="ui_best_speed">"Mejor prueba de velocidad"</string>
     <string name="ui_speed_goal" formatted="false">"Logra un 90 % de precisión para el récord"</string>
-    <string name="ui_combo">"Racha"</string>
+    <string name="ui_combo">"Racha %1$s"</string>
     <string name="ui_next_goal">"Próxima meta · %1$s"</string>
 </resources>

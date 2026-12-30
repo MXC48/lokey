@@ -17,9 +17,10 @@ import kotlin.math.roundToInt
 class Feedback(private val context: Context, private val prefs: Prefs) {
     private val vibrator = context.getSystemService(Vibrator::class.java)
     private val amplitudeControl = vibrator?.hasAmplitudeControl() == true
+    // Keep the result indexed by Switches.Primitive.
     private val primitives = if (Build.VERSION.SDK_INT >= 31) vibrator?.arePrimitivesSupported(
         VibrationEffect.Composition.PRIMITIVE_LOW_TICK, VibrationEffect.Composition.PRIMITIVE_TICK,
-        VibrationEffect.Composition.PRIMITIVE_CLICK) ?: BooleanArray(3) else BooleanArray(3)
+        VibrationEffect.Composition.PRIMITIVE_CLICK) ?: BooleanArray(3) else booleanArrayOf()
     private val nativeTaps = Build.VERSION.SDK_INT >= 30 && vibrator?.areEffectsSupported(
         VibrationEffect.EFFECT_TICK, VibrationEffect.EFFECT_CLICK, VibrationEffect.EFFECT_HEAVY_CLICK
     )?.all { it == Vibrator.VIBRATION_EFFECT_SUPPORT_YES } == true
@@ -85,18 +86,13 @@ class Feedback(private val context: Context, private val prefs: Prefs) {
             else -> VibrationEffect.EFFECT_HEAVY_CLICK
         }
     }
-    private fun primitiveIndex(primitive:Int)=when(primitive) {
-        VibrationEffect.Composition.PRIMITIVE_LOW_TICK -> 0
-        VibrationEffect.Composition.PRIMITIVE_TICK -> 1
-        else -> 2
-    }
     @SuppressLint("WrongConstant")
     private fun effect(profile: String, down: Boolean, strength: Int): VibrationEffect {
         val identity = "$profile:$down:$strength"
         return effects.getOrPut(identity) {
             val pulses = Switches.pulses(profile, down)
             val gain = (strength / 50f).coerceIn(0f, 2f)
-            if(Build.VERSION.SDK_INT>=31 && pulses.all { primitives[primitiveIndex(it.primitive)] }) {
+            if(Build.VERSION.SDK_INT>=31 && pulses.all { primitives[it.primitive.ordinal] }) {
                 // The Galaxy A54's low tick is faint at the default scale.
                 val weight=strength/100f
                 val min=if(down) .4f+.26f*weight else .08f+.22f*weight
@@ -104,7 +100,12 @@ class Feedback(private val context: Context, private val prefs: Prefs) {
                 val composition = VibrationEffect.startComposition()
                 for(pulse in pulses) {
                     val scale=if(samsung) min+(max-min)*pulse.scale else (pulse.scale*gain).coerceAtMost(1f)
-                    composition.addPrimitive(pulse.primitive,scale,pulse.delay)
+                    val primitive=when(pulse.primitive) {
+                        Switches.Primitive.LOW_TICK -> VibrationEffect.Composition.PRIMITIVE_LOW_TICK
+                        Switches.Primitive.TICK -> VibrationEffect.Composition.PRIMITIVE_TICK
+                        Switches.Primitive.CLICK -> VibrationEffect.Composition.PRIMITIVE_CLICK
+                    }
+                    composition.addPrimitive(primitive,scale,pulse.delay)
                 }
                 return@getOrPut composition.compose()
             }
@@ -124,7 +125,7 @@ class Feedback(private val context: Context, private val prefs: Prefs) {
                 val index=i*3
                 val level=(pulse.scale*gain*255).roundToInt().coerceIn(1,255)
                 times[index]=pulse.delay.toLong()
-                times[index+1]=when(primitiveIndex(pulse.primitive)) { 0 -> 6;1 -> 8;else -> 10 }
+                times[index+1]=pulse.primitive.duration
                 times[index+2]=5
                 levels[index+1]=level
                 levels[index+2]=level/3

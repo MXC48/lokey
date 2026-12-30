@@ -299,7 +299,7 @@
     <string name="ui_original_model_provider">"Orijinal model ve sağlayıcı"</string>
     <string name="ui_prediction_taps">"TAHMİN KILAVUZLARI"</string>
     <string name="ui_private_field_prediction_paused">"ÖZEL ALAN · TAHMİN DURAKLATILDI"</string>
-    <string name="ui_paper">"Kağıt"</string>
+    <string name="ui_paper">"Kâğıt"</string>
     <string name="ui_paste_1_s">"Yapıştır: %1$s"</string>
     <string name="ui_personal_best_1_1f_wpm_2_d_character_combo">"Kişisel en iyi %1$.1f WPM · %2$d karakter kombinasyonu"</string>
     <string name="ui_pin_clip">"Pim klipsi"</string>
@@ -455,7 +455,7 @@
     <string name="ui_unsupported_short_mp3">"Desteklenmeyen kısa MP3"</string>
     <string name="ui_upload_your_image">"Resminizi yükleyin"</string>
     <string name="ui_upstream_project">"Yukarı akış projesi"</string>
-    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"Her satırda 1-24 klavye tuşuyla 1-8 satır kullanın"</string>
+    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"Her satırda 1–24 klavye tuşuyla 1–8 satır kullanın"</string>
     <string name="ui_use_automatic">"Otomatik kullan"</string>
     <string name="ui_use_keyboard_without_downloading">"Klavyeyi indirmeden kullanma"</string>
     <string name="ui_use_model">"Modeli kullan"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Kaydedilen tüm istatistikler silinsin mi?"</string>
     <string name="ui_best_speed">"En iyi hız testi"</string>
     <string name="ui_speed_goal" formatted="false">"Rekor için %90 doğruluk gerekli"</string>
-    <string name="ui_combo">"Seri"</string>
+    <string name="ui_combo">"Seri %1$s"</string>
     <string name="ui_next_goal">"Sonraki hedef · %1$s"</string>
 </resources>

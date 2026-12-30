@@ -9,6 +9,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.*
 
+@android.annotation.SuppressLint("ViewConstructor")
 class ThemeEditor(private val activity:MainActivity,private val prefs:Prefs):LinearLayout(activity) {
     private val ink get()=if(prefs.appLight) Color.rgb(28,29,30) else Color.rgb(245,240,231)
     private val accent get()=if(prefs.appLight) Color.rgb(255,90,0) else Color.rgb(240,92,94)
@@ -38,18 +39,19 @@ class ThemeEditor(private val activity:MainActivity,private val prefs:Prefs):Lin
         FeelIcon(FeelIcon.Kind.Check,dp(18),KeyboardTheme.ink(accent))
     )).apply { setLayerInset(1,dp(2),dp(2),dp(2),dp(2)) }
 
+    private fun terminalTitle(name:String)=context.getString(R.string.palette_title,context.getString(R.string.ui_terminal),name)
     private fun terminalPicker() {
         var selected=prefs.keyboardTheme
         val height=(resources.configuration.screenHeightDp/4).coerceIn(72,200)
         val preview=PresetPreview(activity,prefs,selected,height) {}
-        val sheet=EditorSheet(activity,prefs,"Terminal",preview)
+        val sheet=EditorSheet(activity,prefs,context.getString(R.string.ui_terminal),preview)
         sheet.heading.apply {
             maxLines=2
             setAutoSizeTextTypeUniformWithConfiguration(15,21,1,android.util.TypedValue.COMPLEX_UNIT_SP)
         }
         fun showPreview() {
             val name=if(selected==KeyboardTheme.CUSTOM_TERMINAL) context.tr("Your palette") else selected.substringAfter(':')
-            sheet.heading.text="Terminal · $name"
+            sheet.heading.text=terminalTitle(name)
             preview.showTheme(selected)
             preview.background=sheet.shape(KeyboardTheme.colors(prefs,selected).background)
             preview.clipToOutline=true
@@ -190,7 +192,7 @@ class ThemeEditor(private val activity:MainActivity,private val prefs:Prefs):Lin
             }
             if(index==0 && KeyboardTheme.isTerminal(prefs.keyboardTheme)) {
                 val name=terminal?.substringAfter(':') ?: context.tr("Your palette")
-                addView(button("Terminal · $name") { terminalPicker() }.apply {
+                addView(button(terminalTitle(name)) { terminalPicker() }.apply {
                     background=shape(surface);gravity=Gravity.CENTER_VERTICAL
                     setPaddingRelative(dp(14),dp(8),dp(12),dp(8));setTextColor(ink)
                     setCompoundDrawablesRelativeWithIntrinsicBounds(FeelIcon(FeelIcon.Kind.Palette,dp(21),accent),null,FeelIcon(FeelIcon.Kind.Adjust,dp(20),muted),null)

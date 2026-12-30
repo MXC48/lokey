@@ -189,7 +189,7 @@ object TypingFeatureChecks {
                         }
                         activity.setContentView(editor)
                     }
-                    editor!!.setText("");editor!!.privateImeOptions=marker;editor!!.requestFocus()
+                    editor.setText("");editor.privateImeOptions=marker;editor.requestFocus()
                     activity.getSystemService(android.view.inputmethod.InputMethodManager::class.java).restartInput(editor)
                 }
                 val started=SystemClock.uptimeMillis();var restarted=false;var state=""
@@ -197,7 +197,7 @@ object TypingFeatureChecks {
                     test.runOnMainSync {
                         val manager=activity.getSystemService(android.view.inputmethod.InputMethodManager::class.java)
                         if(!restarted && SystemClock.uptimeMillis()-started>4000 && editor!!.hasWindowFocus()) {
-                            editor!!.requestFocus();manager.restartInput(editor);restarted=true
+                            editor.requestFocus();manager.restartInput(editor);restarted=true
                         }
                         manager.showSoftInput(editor,0)
                     }
@@ -206,7 +206,7 @@ object TypingFeatureChecks {
                         val view=keyboard()
                         val listener=view?.let { KeyboardView::class.java.getDeclaredField("listener").apply { isAccessible=true }.get(it) as? LokeyService }
                         ready=editor!!.hasWindowFocus() && listener?.currentInputEditorInfo?.privateImeOptions==marker
-                        state="attached=${editor!!.isAttachedToWindow}, focus=${editor!!.hasFocus()}, windowFocus=${editor!!.hasWindowFocus()}, marker=${listener?.currentInputEditorInfo?.privateImeOptions}"
+                        state="attached=${editor.isAttachedToWindow}, focus=${editor.hasFocus()}, windowFocus=${editor.hasWindowFocus()}, marker=${listener?.currentInputEditorInfo?.privateImeOptions}"
                     }
                     ready
                 }) { "No keyboard for boundary check $path slow=$slow '${case.text}': $state" }
@@ -219,7 +219,7 @@ object TypingFeatureChecks {
                 val matched=await { var value="";test.runOnMainSync { value=editor!!.text.toString() };value==case.expected }
                 test.runOnMainSync {
                     rows.put(JSONObject().put("source",case.text).put("expected",case.expected).put("slow",slow).put("path",path).put("learning",learningEnabled)
-                        .put("actual",editor!!.text.toString()).put("matched",matched).put("focused",editor!!.hasFocus() && editor!!.hasWindowFocus())
+                        .put("actual",editor!!.text.toString()).put("matched",matched).put("focused",editor.hasFocus() && editor.hasWindowFocus())
                         .put("connected",service.currentInputEditorInfo?.privateImeOptions==marker))
                 }
                 File(context.getExternalFilesDir(null),"boundaries.json").writeText(rows.toString(2))
@@ -301,7 +301,7 @@ object TypingFeatureChecks {
                             check(done.await(60,TimeUnit.SECONDS)) { "Prediction timeout: $path $before" }
                             val after=correct(before)
                             row.put("prediction_words",org.json.JSONArray(prediction!!.words))
-                                .put("prediction_correction",prediction!!.correction ?: JSONObject.NULL)
+                                .put("prediction_correction",prediction.correction ?: JSONObject.NULL)
                                 .put("after_prediction",after?.correction ?: JSONObject.NULL)
                             val repeated=correct(before)
                             check(repeated?.correction==after?.correction) { "Cached correction changed" }
@@ -845,7 +845,7 @@ object TypingFeatureChecks {
                     view.editor(false,"Done",false)
                 }
                 fun click(id:Int) {
-                    val rect=Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.getBoundsInParent(rect)
+                    val rect=Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.boundsIn(view,rect)
                     val now=SystemClock.uptimeMillis()
                     for(action in listOf(MotionEvent.ACTION_DOWN,MotionEvent.ACTION_UP)) {
                         val event=MotionEvent.obtain(now,now+20,action,rect.exactCenterX(),rect.exactCenterY(),0)

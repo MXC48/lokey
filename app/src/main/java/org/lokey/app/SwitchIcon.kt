@@ -9,8 +9,10 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.view.View
 
+@android.annotation.SuppressLint("ViewConstructor")
 class SwitchIcon(context:Context,private val id:String,private val light:Boolean):View(context) {
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG)
+    private val cross=Path().apply { moveTo(33f,27f);lineTo(39f,27f);lineTo(39f,32f);lineTo(44f,32f);lineTo(44f,38f);lineTo(39f,38f);lineTo(39f,43f);lineTo(33f,43f);lineTo(33f,38f);lineTo(28f,38f);lineTo(28f,32f);lineTo(33f,32f);close() }
     var available=true
         set(value) {
             if(field==value) return
@@ -31,7 +33,6 @@ class SwitchIcon(context:Context,private val id:String,private val light:Boolean
         val stem=when(id) { "holy_panda" -> Color.rgb(224,161,103);"kailh_box_jade" -> Color.rgb(49,162,119);"razer_green" -> Color.rgb(82,185,53);"topre" -> Color.rgb(52,129,145);"cherry_red" -> Color.rgb(221,65,66);"cherry_blue" -> Color.rgb(50,139,202);"gateron_brown" -> Color.rgb(181,129,76);else -> Color.rgb(139,88,48) }
         rect(23f,22f,49f,48f,3f,stem)
         rect(26f,25f,46f,45f,2f,KeyboardTheme.blend(stem,Color.WHITE,.14f))
-        val cross=Path().apply { moveTo(33f,27f);lineTo(39f,27f);lineTo(39f,32f);lineTo(44f,32f);lineTo(44f,38f);lineTo(39f,38f);lineTo(39f,43f);lineTo(33f,43f);lineTo(33f,38f);lineTo(28f,38f);lineTo(28f,32f);lineTo(33f,32f);close() }
         paint.color=Color.rgb(37,36,32);canvas.drawPath(cross,paint)
         rect(29f,4f,43f,11f,2f,Color.rgb(38,47,52));rect(29f,58f,43f,65f,2f,Color.rgb(38,47,52))
         paint.color=KeyboardTheme.blend(housing,Color.WHITE,.45f)
@@ -40,13 +41,18 @@ class SwitchIcon(context:Context,private val id:String,private val light:Boolean
     }
 }
 
+@android.annotation.SuppressLint("ViewConstructor")
 class BackButton(context:Context,private val color:Int,action:()->Unit):View(context) {
     private val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply { style=Paint.Style.STROKE;strokeCap=Paint.Cap.ROUND;strokeJoin=Paint.Join.ROUND;color=this@BackButton.color }
+    private val arrow=Path().apply { moveTo(3f,-7f);lineTo(-4f,0f);lineTo(3f,7f);moveTo(-4f,0f);lineTo(9f,0f) }
     init { contentDescription=context.tr("Back to Feel");isClickable=true;isFocusable=true;setOnClickListener { action() } }
     override fun onDraw(canvas:Canvas) {
-        val d=resources.displayMetrics.density;val x=width/2f;val y=height/2f;paint.strokeWidth=1.6f*d
-        val direction=if(layoutDirection==LAYOUT_DIRECTION_RTL) -1 else 1
-        val path=Path().apply { moveTo(x+3*d*direction,y-7*d);lineTo(x-4*d*direction,y);lineTo(x+3*d*direction,y+7*d);moveTo(x-4*d*direction,y);lineTo(x+9*d*direction,y) }
-        canvas.drawPath(path,paint)
+        val d=resources.displayMetrics.density
+        paint.strokeWidth=1.6f
+        canvas.save()
+        canvas.translate(width/2f,height/2f)
+        canvas.scale(if(layoutDirection==LAYOUT_DIRECTION_RTL) -d else d,d)
+        canvas.drawPath(arrow,paint)
+        canvas.restore()
     }
 }

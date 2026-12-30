@@ -32,6 +32,7 @@ object ColorPicker {
         }
         hexRow.addView(hex,LinearLayout.LayoutParams(0,dp(48),1f))
         sheet.body.addView(hexRow,LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(12);bottomMargin=dp(12) })
+        val numbers=java.text.NumberFormat.getIntegerInstance(activity.uiLocale())
         var color=initial;var updating=false
         val bars=ArrayList<SeekBar>();val labels=ArrayList<TextView>();val chips=ArrayList<Pair<TextView,Int>>()
         fun refresh(updateHex:Boolean=true) {
@@ -41,7 +42,7 @@ object ColorPicker {
             colorName.text=colors.firstOrNull { it.second==color }?.first ?: activity.tr("Custom color")
             if(updateHex) hex.setText(String.format(Locale.ROOT,"#%06X",color and 0xffffff))
             val values=listOf(Color.red(color),Color.green(color),Color.blue(color))
-            bars.forEachIndexed { i,bar -> bar.progress=values[i];labels[i].text=values[i].toString() }
+            bars.forEachIndexed { i,bar -> bar.progress=values[i];labels[i].text=numbers.format(values[i]) }
             for((chip,value) in chips) {
                 chip.text=if(color==value) "✓" else "";chip.isSelected=color==value
                 chip.background=sheet.shape(value,10).apply { if(color==value) setStroke(dp(2),KeyboardTheme.ink(value)) }

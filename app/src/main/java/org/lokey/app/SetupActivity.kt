@@ -55,8 +55,8 @@ class SetupActivity:AppScreen() {
         if(step==0) {
             val languageButton=button(tr("Language · %1\$s",tr(language.name))) { chooseLanguage() }
             content.addView(languageButton,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(12) })
-            val suggested=language.layout?.let { tr(KeyboardLayouts.find(it).title) } ?: tr("Choose a keyboard below")
-            val suggestion=text(tr("Suggested · %1\$s",tr(suggested)),13f,accent,true).apply { setPadding(0,0,0,dp(12)) }
+            fun suggested()=tr("Suggested · %1\$s",language.layout?.let { tr(KeyboardLayouts.find(it).title) } ?: tr("Choose a keyboard below"))
+            val suggestion=text(suggested(),13f,accent,true).apply { setPadding(0,0,0,dp(12)) }
             content.addView(suggestion)
             if(language.mapping?.status!="available") content.addView(text(tr(language.keyboardDescription)+"\n"+tr(language.mapping?.note.orEmpty()),12f,muted))
             content.addView(LayoutPicker(this,prefs,automaticChoice=false) {
@@ -71,7 +71,7 @@ class SetupActivity:AppScreen() {
                 if(prefs.automaticLayout || code.isNotEmpty() && language.layout!=id) {
                     prefs.setupLanguage=ModelLanguages.forLocale(this,if(prefs.automaticLayout) KeyboardLayouts.deviceLocale() else java.util.Locale.forLanguageTag(code)).name
                     manualModels=false;syncModels();languageButton.text=tr("Language · %1\$s",tr(language.name))
-                    suggestion.text=tr("Suggested · ")+(language.layout?.let { tr(KeyboardLayouts.find(it).title) } ?: tr("Choose a keyboard below"))
+                    suggestion.text=suggested()
                 }
                 layoutTitle?.text=layoutName(prefs.currentLayout)
                 layoutPreview?.refresh()
@@ -125,12 +125,13 @@ class SetupActivity:AppScreen() {
                     background=shape(selected=model.id==id);isSelected=model.id==id;isClickable=true;isFocusable=true;isSoundEffectsEnabled=false
                     isEnabled=supported;alpha=if(supported) 1f else .45f;contentDescription=tr("Setup model: %1\$s",model.id)
                     setOnClickListener { manualModels=true;if(voice) voiceChoice=model.id else textChoice=model.id;modelChoices.forEach { it() };updateDownloads() }
-                    val title=text((if(model.id==id) "✓  " else "")+model.title,14f,bold=true);addView(title)
+                    fun modelTitle()=if(isSelected) getString(R.string.selected_model,model.title) else model.title
+                    val title=text(modelTitle(),14f,bold=true);addView(title)
                     modelChoices.add {
                         val selected=model.id==if(voice) voiceChoice else textChoice
                         if(isSelected!=selected) {
                             isSelected=selected;background=shape(selected=selected)
-                            title.text=(if(selected) "✓  " else "")+model.title
+                            title.text=modelTitle()
                         }
                     }
                     val badge=text(if(recommended) tr("Suggested") else if(supported) tr("Alternative") else tr("Not listed"),11f,if(recommended) accent else muted);addView(badge)
@@ -185,6 +186,7 @@ class SetupActivity:AppScreen() {
         }
     }
     override fun onStart() { super.onStart();main.post(poll) }
+    @Deprecated("Uses the activity back callback")
     @android.annotation.SuppressLint("GestureBackNavigation")
     override fun onBackPressed() { back() } // Android 9–12 fallback; newer versions use the dispatcher.
     override fun onStop() { main.removeCallbacks(poll);super.onStop() }

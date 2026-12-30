@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 
+@android.annotation.SuppressLint("ViewConstructor")
 internal class SpeedGauge(context:Context,private val accent:Int):View(context) {
     private val pen=Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeCap=Paint.Cap.ROUND }
     private val dark=Color.rgb(28,29,30)

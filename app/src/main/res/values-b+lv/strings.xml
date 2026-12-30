@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Vai dzēst visu saglabāto statistiku?"</string>
     <string name="ui_best_speed">"Labākais ātruma testa rezultāts"</string>
     <string name="ui_speed_goal" formatted="false">"Rekordam vajag 90% precizitāti"</string>
-    <string name="ui_combo">"Sērija"</string>
+    <string name="ui_combo">"Sērija %1$s"</string>
     <string name="ui_next_goal">"Nākamais mērķis · %1$s"</string>
 </resources>

@@ -455,7 +455,7 @@
     <string name="ui_unsupported_short_mp3">"Неподдржан краток MP3"</string>
     <string name="ui_upload_your_image">"Поставете ја вашата слика"</string>
     <string name="ui_upstream_project">"Нагорно проект"</string>
-    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"Користете 1-8 редови, со 1-24 копчиња на тастатура по ред"</string>
+    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"Користете 1–8 редови, со 1–24 копчиња на тастатура по ред"</string>
     <string name="ui_use_automatic">"Користете автоматско"</string>
     <string name="ui_use_keyboard_without_downloading">"Користете тастатура без преземање"</string>
     <string name="ui_use_model">"Користете модел"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Да се избришат сите снимени статистики?"</string>
     <string name="ui_best_speed">"Најдобар резултат на тестот за брзина"</string>
     <string name="ui_speed_goal" formatted="false">"За рекорд треба 90% точност"</string>
-    <string name="ui_combo">"Серија"</string>
+    <string name="ui_combo">"Серија %1$s"</string>
     <string name="ui_next_goal">"Следна цел · %1$s"</string>
 </resources>

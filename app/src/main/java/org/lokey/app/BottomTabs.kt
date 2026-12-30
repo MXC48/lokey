@@ -15,6 +15,7 @@ import android.view.animation.PathInterpolator
 import android.widget.LinearLayout
 import android.widget.TextView
 
+@android.annotation.SuppressLint("ViewConstructor")
 internal class BottomTabs(context:Context,val light:Boolean,accent:Int,open:(String)->Unit):LinearLayout(context) {
     private data class Tab(val page:String,val label:String,val icon:FeelIcon.Kind)
     private val items=listOf(

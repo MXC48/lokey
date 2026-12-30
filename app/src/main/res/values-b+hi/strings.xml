@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"डाउनलोड विफल · "</string>
     <string name="ui_download_models">"मॉडल डाउनलोड करें"</string>
     <string name="ui_download_status_1_s">"डाउनलोड स्थिति: %1$s"</string>
-    <string name="ui_downloading">"डाउनलोड हो रहा है..."</string>
+    <string name="ui_downloading">"डाउनलोड हो रहा है…"</string>
     <string name="ui_drag_to_resize_1_s">"आकार बदलने के लिए खींचें · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"पंक्ति %1$s के अंत में ड्रॉप करें"</string>
     <string name="ui_every_character_counts">"हर किरदार मायने रखता है।"</string>
@@ -316,7 +316,7 @@
     <string name="ui_prediction">"भविष्यवाणी"</string>
     <string name="ui_prediction_correction">"भविष्यवाणी और सुधार"</string>
     <string name="ui_prediction_and_dictation_running_locally">"भविष्यवाणी और श्रुतलेख, स्थानीय स्तर पर चल रहा है।"</string>
-    <string name="ui_preparing_keycap_image">"कीकैप छवि तैयार की जा रही है..."</string>
+    <string name="ui_preparing_keycap_image">"कीकैप छवि तैयार की जा रही है…"</string>
     <string name="ui_preset_name">"प्रीसेट नाम"</string>
     <string name="ui_primary_function">"प्राथमिक कार्य"</string>
     <string name="ui_primary_text">"प्राथमिक पाठ"</string>
@@ -425,11 +425,11 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"तुलना करने के लिए कीबोर्ड कुंजियों को स्पर्श करें, दबाएं और वापस लौटें।"</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"पारंपरिक पात्र; वैकल्पिक Jyutping टोन, या आकार कोड"</string>
     <string name="ui_transcribing">"प्रतिलेखन"</string>
-    <string name="ui_transcribing_on_device">"डिवाइस पर ट्रांसक्राइब किया जा रहा है..."</string>
+    <string name="ui_transcribing_on_device">"डिवाइस पर ट्रांसक्राइब किया जा रहा है…"</string>
     <string name="ui_transcription_failed">"प्रतिलेखन विफल रहा"</string>
     <string name="ui_translate">"अनुवाद करें"</string>
     <string name="ui_translate_to">"अनुवाद की भाषा"</string>
-    <string name="ui_translating">"अनुवाद कर रहा हूँ..."</string>
+    <string name="ui_translating">"अनुवाद कर रहा हूँ…"</string>
     <string name="ui_translation_appears_in_your_app">"अनुवाद आपके ऐप में दिखाई देता है"</string>
     <string name="ui_translation_failed_try_again">"अनुवाद विफल। पुनः प्रयास करें।"</string>
     <string name="ui_translation_is_too_long">"अनुवाद बहुत लंबा है"</string>
@@ -455,7 +455,7 @@
     <string name="ui_unsupported_short_mp3">"असमर्थित लघु एमपी3"</string>
     <string name="ui_upload_your_image">"अपनी छवि अपलोड करें"</string>
     <string name="ui_upstream_project">"अपस्ट्रीम प्रोजेक्ट"</string>
-    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"प्रति पंक्ति 1-24 कीबोर्ड कुंजियों के साथ 1-8 पंक्तियों का उपयोग करें"</string>
+    <string name="ui_use_1_8_rows_with_1_24_keys_per_row">"प्रति पंक्ति 1–24 कीबोर्ड कुंजियों के साथ 1–8 पंक्तियों का उपयोग करें"</string>
     <string name="ui_use_automatic">"स्वचालित का उपयोग करें"</string>
     <string name="ui_use_keyboard_without_downloading">"डाउनलोड किए बिना कीबोर्ड का उपयोग करें"</string>
     <string name="ui_use_model">"मॉडल का उपयोग करें"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"रिकॉर्ड किए गए सभी आँकड़े मिटाएँ?"</string>
     <string name="ui_best_speed">"स्पीड टेस्ट का सर्वश्रेष्ठ नतीजा"</string>
     <string name="ui_speed_goal" formatted="false">"रिकॉर्ड के लिए 90% सटीकता ज़रूरी है"</string>
-    <string name="ui_combo">"कॉम्बो"</string>
+    <string name="ui_combo">"कॉम्बो %1$s"</string>
     <string name="ui_next_goal">"अगला लक्ष्य · %1$s"</string>
 </resources>

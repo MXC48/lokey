@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"Неуспешно изтегляне · "</string>
     <string name="ui_download_models">"Изтегляне на модели"</string>
     <string name="ui_download_status_1_s">"Статус на изтегляне: %1$s"</string>
-    <string name="ui_downloading">"Изтегляне..."</string>
+    <string name="ui_downloading">"Изтегляне…"</string>
     <string name="ui_drag_to_resize_1_s">"Плъзнете, за да преоразмерите · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"Капка в края на ред %1$s"</string>
     <string name="ui_every_character_counts">"ВСЕКИ ХАРАКТЕР СЕ БРОИ."</string>
@@ -316,7 +316,7 @@
     <string name="ui_prediction">"Прогноза"</string>
     <string name="ui_prediction_correction">"Прогноза и корекция"</string>
     <string name="ui_prediction_and_dictation_running_locally">"Прогноза и диктовка, работещи локално."</string>
-    <string name="ui_preparing_keycap_image">"Подготвя се изображение на капачката на клавиша..."</string>
+    <string name="ui_preparing_keycap_image">"Подготвя се изображение на капачката на клавиша…"</string>
     <string name="ui_preset_name">"Предварително зададено име"</string>
     <string name="ui_primary_function">"Основна функция"</string>
     <string name="ui_primary_text">"Първичен текст"</string>
@@ -425,11 +425,11 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Докоснете клавишите на клавиатурата, за да сравните натискане и връщане."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Традиционни знаци; опционални Jyutping тонове или кодове на форми"</string>
     <string name="ui_transcribing">"Транскрибиране"</string>
-    <string name="ui_transcribing_on_device">"Транскрибира се на устройство..."</string>
+    <string name="ui_transcribing_on_device">"Транскрибира се на устройство…"</string>
     <string name="ui_transcription_failed">"Транскрипцията е неуспешна"</string>
     <string name="ui_translate">"Превод"</string>
     <string name="ui_translate_to">"Превод на"</string>
-    <string name="ui_translating">"Превежда се..."</string>
+    <string name="ui_translating">"Превежда се…"</string>
     <string name="ui_translation_appears_in_your_app">"Преводът се появява в приложението ви"</string>
     <string name="ui_translation_failed_try_again">"Преводът е неуспешен. Опитайте отново."</string>
     <string name="ui_translation_is_too_long">"Преводът е твърде дълъг"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Да се изтрият ли всички записани статистики?"</string>
     <string name="ui_best_speed">"Най-добър тест за скорост"</string>
     <string name="ui_speed_goal" formatted="false">"90% точност за личен рекорд"</string>
-    <string name="ui_combo">"Серия"</string>
+    <string name="ui_combo">"Серия %1$s"</string>
     <string name="ui_next_goal">"Следваща цел · %1$s"</string>
 </resources>

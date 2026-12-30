@@ -77,6 +77,7 @@ class ImeLayout(context:Context):LinearLayout(context) {
     }
     override fun onApplyWindowInsets(insets:WindowInsets):WindowInsets {
         val left:Int;val right:Int;val bottom:Int
+        @Suppress("DEPRECATION")
         if(Build.VERSION.SDK_INT>=30) {
             val safe=insets.getInsets(WindowInsets.Type.navigationBars() or WindowInsets.Type.captionBar() or WindowInsets.Type.displayCutout())
             left=safe.left;right=safe.right;bottom=safe.bottom

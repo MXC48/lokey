@@ -57,7 +57,7 @@ object PanelChecks {
         fun nodes(view:KeyboardView):List<Node> {
             val provider=view.accessibilityNodeProvider
             return generateSequence(0) { it+1 }.map { id -> provider.createAccessibilityNodeInfo(id)?.let { node ->
-                Node(id,node.contentDescription.toString().substringBefore(", hold for ").substringBefore(", hold to "),Rect().apply { node.getBoundsInParent(this) })
+                Node(id,node.contentDescription.toString().substringBefore(", hold for ").substringBefore(", hold to "),Rect().apply { node.boundsIn(view,this) })
             } }.takeWhile { it!=null }.filterNotNull().toList()
         }
         fun press(view:KeyboardView,label:String,hold:Boolean=false) {
@@ -161,7 +161,7 @@ object PanelChecks {
                         val limit=if(split) 4 else 3
                         check(provider.createAccessibilityNodeInfo(1000+limit)==null)
                         val bounds=(0 until limit).map { i ->
-                            Rect().apply { provider.createAccessibilityNodeInfo(1000+i)!!.getBoundsInParent(this) }
+                            Rect().apply { provider.createAccessibilityNodeInfo(1000+i)!!.boundsIn(panel,this) }
                         }
                         val image=Bitmap.createBitmap(panel.width,panel.height,Bitmap.Config.ARGB_8888)
                         panel.draw(Canvas(image))

@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Xóa tất cả số liệu thống kê đã ghi?"</string>
     <string name="ui_best_speed">"Kết quả kiểm tra tốc độ tốt nhất"</string>
     <string name="ui_speed_goal" formatted="false">"Đạt độ chính xác 90% để lập kỷ lục"</string>
-    <string name="ui_combo">"Chuỗi"</string>
+    <string name="ui_combo">"Chuỗi %1$s"</string>
     <string name="ui_next_goal">"Mục tiêu tiếp theo · %1$s"</string>
 </resources>

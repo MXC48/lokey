@@ -148,7 +148,7 @@ object CustomizationChecks {
             }
             // A fast upward flick must emit a full emoji, including its surrogate pair.
             val bounds=android.graphics.Rect()
-            test.runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(0)!!.getBoundsInParent(bounds) }
+            test.runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(0)!!.boundsIn(view,bounds) }
             val time=SystemClock.uptimeMillis()
             for(action in listOf(MotionEvent.ACTION_DOWN,MotionEvent.ACTION_MOVE,MotionEvent.ACTION_UP)) test.runOnMainSync {
                 val y=bounds.exactCenterY()-if(action==MotionEvent.ACTION_DOWN) 0f else 16*context.resources.displayMetrics.density
@@ -162,7 +162,7 @@ object CustomizationChecks {
                 view.measure(View.MeasureSpec.makeMeasureSpec(1080,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED))
                 view.layout(0,0,1080,view.measuredHeight);view.editor(false,"Done",false)
                 for(i in 0 until 24) {
-                    val rect=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(i)!!.getBoundsInParent(rect)
+                    val rect=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(i)!!.boundsIn(view,rect)
                     check(rect.width()>0 && rect.left>=0 && rect.right<=1080) { "Custom key has invalid geometry" }
                 }
             }

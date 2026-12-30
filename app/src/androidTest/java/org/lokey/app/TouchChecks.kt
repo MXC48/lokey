@@ -121,8 +121,9 @@ object TouchChecks {
                         repeat(16) {
                             var cached:Prediction.Result?=null;val began=SystemClock.elapsedRealtimeNanos()
                             engine.request(next) { value -> if(value.neural) cached=value }
-                            val ready=SystemClock.elapsedRealtimeNanos();check(cached!=null) { "Next key waited for inference: $next" }
-                            val value=cached!!;check(value.letters.sum()>.99f)
+                            val ready=SystemClock.elapsedRealtimeNanos()
+                            val value=checkNotNull(cached) { "Next key waited for inference: $next" }
+                            check(value.letters.sum()>.99f)
                             view.prediction(value.words,value.letters,true,value.language)
                             updates.put(JSONObject().put("model",model.id).put("before",next).put("probability_ms",(ready-began)/1e6)
                                 .put("geometry_ready_ms",(SystemClock.elapsedRealtimeNanos()-began)/1e6))

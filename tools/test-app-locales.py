@@ -11,12 +11,14 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--serial',required=True)
+parser.add_argument('--package',default='org.lokey.app')
 parser.add_argument('--label',default='localization-ui')
 parser.add_argument('--locales',nargs='+',default=['en','it','de','ar','fa','ja','yue','fil','id'])
 args=parser.parse_args()
 assert re.fullmatch(r'[A-Za-z0-9_-]+',args.label)
 adb=str(Path.home()/'Android/Sdk/platform-tools/adb')
-package='org.lokey.app'
+package=args.package
+assert re.fullmatch(r'[A-Za-z0-9_.]+',package)
 out=root/'artifacts'
 
 def run(*command,timeout=90):
@@ -37,7 +39,7 @@ def resources(code):
 
 original=re.search(r'\[(.*?)\]',run('shell','cmd','locale','get-app-locales',package).decode()).group(1)
 awake=run('shell','settings','get','global','stay_on_while_plugged_in').decode().strip()
-pages={'home':'ui_type_speak_one_flow','feel':'ui_keyboard_layout','models':'ui_small_models_close_to_you'}
+pages={'home':'ui_type_speak_one_flow','feel':'ui_keyboard_layout','models':'ui_chooses_text_and_speech_models_for_your_language'}
 results=[]
 try:
     run('shell','svc','power','stayon','usb')
@@ -46,7 +48,7 @@ try:
         set_locale(code)
         values=resources(code)
         for page,key in pages.items():
-            run('shell','am','start','-W','-n',package+'/.MainActivity','--es','page',page,'-f','0x10008000')
+            run('shell','am','start','-W','-n',package+'/org.lokey.app.MainActivity','--es','page',page,'-f','0x10008000')
             expected=' '.join(values[key].split())
             texts=[]
             for attempt in range(3):

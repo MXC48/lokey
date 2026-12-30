@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"ดาวน์โหลดล้มเหลว · "</string>
     <string name="ui_download_models">"ดาวน์โหลดโมเดล"</string>
     <string name="ui_download_status_1_s">"สถานะการดาวน์โหลด: %1$s"</string>
-    <string name="ui_downloading">"กำลังดาวน์โหลด..."</string>
+    <string name="ui_downloading">"กำลังดาวน์โหลด…"</string>
     <string name="ui_drag_to_resize_1_s">"ลากเพื่อปรับขนาด · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"วางที่ท้ายแถว %1$s"</string>
     <string name="ui_every_character_counts">"ทุกตัวละครมีความหมาย"</string>
@@ -316,7 +316,7 @@
     <string name="ui_prediction">"การทำนาย"</string>
     <string name="ui_prediction_correction">"การทำนายและการแก้ไข"</string>
     <string name="ui_prediction_and_dictation_running_locally">"การทำนายและการเขียนตามคำบอก ทำงานในพื้นที่"</string>
-    <string name="ui_preparing_keycap_image">"กำลังเตรียมภาพปุ่มกด..."</string>
+    <string name="ui_preparing_keycap_image">"กำลังเตรียมภาพปุ่มกด…"</string>
     <string name="ui_preset_name">"ชื่อที่ตั้งไว้ล่วงหน้า"</string>
     <string name="ui_primary_function">"ฟังก์ชันหลัก"</string>
     <string name="ui_primary_text">"ข้อความหลัก"</string>
@@ -425,11 +425,11 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"แตะแป้นคีย์บอร์ดเพื่อเปรียบเทียบการกดและการย้อนกลับ"</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"อักขระดั้งเดิม โทนเสียง Jyutping เสริม หรือรหัสรูปทรง"</string>
     <string name="ui_transcribing">"กำลังถอดเสียง"</string>
-    <string name="ui_transcribing_on_device">"กำลังถอดเสียงบนอุปกรณ์..."</string>
+    <string name="ui_transcribing_on_device">"กำลังถอดเสียงบนอุปกรณ์…"</string>
     <string name="ui_transcription_failed">"การถอดเสียงล้มเหลว"</string>
     <string name="ui_translate">"แปล"</string>
     <string name="ui_translate_to">"แปลเป็น"</string>
-    <string name="ui_translating">"กำลังแปล..."</string>
+    <string name="ui_translating">"กำลังแปล…"</string>
     <string name="ui_translation_appears_in_your_app">"คำแปลปรากฏในแอปของคุณ"</string>
     <string name="ui_translation_failed_try_again">"การแปลล้มเหลว ลองอีกครั้ง"</string>
     <string name="ui_translation_is_too_long">"การแปลยาวเกินไป"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"ลบสถิติทั้งหมดที่บันทึกไว้ไหม"</string>
     <string name="ui_best_speed">"ผลทดสอบความเร็วที่ดีที่สุด"</string>
     <string name="ui_speed_goal" formatted="false">"พิมพ์ให้แม่นยำ 90% เพื่อสร้างสถิติ"</string>
-    <string name="ui_combo">"คอมโบ"</string>
+    <string name="ui_combo">"คอมโบ %1$s"</string>
     <string name="ui_next_goal">"เป้าหมายถัดไป · %1$s"</string>
 </resources>

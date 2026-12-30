@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Usunąć wszystkie zapisane statystyki?"</string>
     <string name="ui_best_speed">"Najlepszy wynik testu szybkości"</string>
     <string name="ui_speed_goal" formatted="false">"Rekord wymaga 90% celności"</string>
-    <string name="ui_combo">"Seria"</string>
+    <string name="ui_combo">"Seria %1$s"</string>
     <string name="ui_next_goal">"Następny cel · %1$s"</string>
 </resources>

@@ -1,15 +1,29 @@
 package org.lokey.app
 
 import android.app.Instrumentation
+import android.graphics.Rect
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+
+internal val AccessibilityNodeInfo.checkedState:Boolean
+    get()=if(Build.VERSION.SDK_INT>=36) checked==AccessibilityNodeInfo.CHECKED_STATE_TRUE
+        else @Suppress("DEPRECATION") isChecked
+
+internal fun AccessibilityNodeInfo.boundsIn(view:View,rect:Rect) {
+    val origin=IntArray(2)
+    view.getLocationOnScreen(origin)
+    getBoundsInScreen(rect)
+    rect.offset(-origin[0],-origin[1])
+}
 
 class KeyboardTest : Instrumentation() {
     private var mode = "all"
@@ -357,11 +371,11 @@ class KeyboardTest : Instrumentation() {
                 check(count >= profile.samples) { "${profile.name}: only $count samples decoded" }
                 prefs.switchId = profile.id
                 var stream = 0
-                runOnMainSync { stream = feedback!!.tap("a", true) }
+                runOnMainSync { stream = feedback.tap("a", true) }
                 val audible = targetContext.getSystemService(android.media.AudioManager::class.java).ringerMode == android.media.AudioManager.RINGER_MODE_NORMAL && prefs.volume > 0
                 if (audible) check(stream > 0) { "${profile.name}: audio stream did not start" }
                 SystemClock.sleep(70)
-                runOnMainSync { feedback!!.tap("a", false) }
+                runOnMainSync { feedback.tap("a", false) }
                 SystemClock.sleep(150)
                 profiles.put(JSONObject().put("id", profile.id).put("decoded_samples", count).put("press_stream", stream))
             }
@@ -446,7 +460,7 @@ class KeyboardTest : Instrumentation() {
             check(typed.toString() == "1q") { "Number row or QWERTY failed: $typed" }
             result.put("typing", true)
             val q = android.graphics.Rect()
-            runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(10)!!.getBoundsInParent(q) }
+            runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(10)!!.boundsIn(view,q) }
             tap(q.right + density, q.centerY().toFloat())
             check(typed.toString() == "1qq") { "Key gutters dropped a tap: $typed" }
             result.put("key_gutters", true)
@@ -454,7 +468,7 @@ class KeyboardTest : Instrumentation() {
             check(typed.endsWith("!")) { "US alternate failed: $typed" }; result.put("US_alternate", true)
             fun bounds(id: Int): android.graphics.Rect {
                 val rect = android.graphics.Rect()
-                runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.getBoundsInParent(rect) }
+                runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.boundsIn(view,rect) }
                 return rect
             }
             fun holdKey(id: Int, slide: Float = 0f) {
@@ -614,15 +628,15 @@ class KeyboardTest : Instrumentation() {
             val original = android.graphics.Rect()
             val held = android.graphics.Rect()
             val resized = android.graphics.Rect()
-            runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.getBoundsInParent(original) }
+            runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.boundsIn(view,original) }
             touch(MotionEvent.ACTION_DOWN, 54f, 116 * unit)
             runOnMainSync {
                 view.prediction(listOf("hello"), FloatArray(26).apply { this[4] = 1f }, true)
-                view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.getBoundsInParent(held)
+                view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.boundsIn(view,held)
             }
             check(held == original) { "Adaptive geometry moved during a touch" }
             touch(MotionEvent.ACTION_UP, 54f, 116 * unit)
-            runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.getBoundsInParent(resized) }
+            runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.boundsIn(view,resized) }
             check(resized.width() > original.width()) { "Likely letter did not grow" }
             result.put("adaptive_layout", true)
             runOnMainSync {
@@ -757,8 +771,8 @@ class KeyboardTest : Instrumentation() {
                 while(rect==null && SystemClock.uptimeMillis()<deadline) { rect=nodes()["suggestion: $word"];if(rect==null) SystemClock.sleep(50) }
                 check(rect!=null) { "Missing suggestion $word after $before" }
                 val down=SystemClock.uptimeMillis()
-                inject(MotionEvent.ACTION_DOWN,rect!!.exactCenterX(),rect!!.exactCenterY(),down)
-                inject(MotionEvent.ACTION_UP,rect!!.exactCenterX(),rect!!.exactCenterY(),down)
+                inject(MotionEvent.ACTION_DOWN,rect.exactCenterX(),rect.exactCenterY(),down)
+                inject(MotionEvent.ACTION_UP,rect.exactCenterX(),rect.exactCenterY(),down)
                 await(expected)
             }
             choose("Ciao come stai","?","Ciao come stai? ")
@@ -809,7 +823,7 @@ class KeyboardTest : Instrumentation() {
             return bitmap
         }
         fun bounds(index:Int):android.graphics.Rect {
-            val r=android.graphics.Rect();runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.getBoundsInParent(r) };return r
+            val r=android.graphics.Rect();runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.boundsIn(view,r) };return r
         }
         try {
             waitForIdleSync()
@@ -992,7 +1006,7 @@ class KeyboardTest : Instrumentation() {
                         val info=keys.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!
                         check(info.contentDescription.toString().startsWith(label))
                         val rect=android.graphics.Rect()
-                        info.getBoundsInParent(rect)
+                        info.boundsIn(keys,rect)
                         check(rect.left+keys.left>=edge && rect.bottom<=bar.height)
                         edge=keys.left+rect.right
                     }
@@ -1385,7 +1399,7 @@ class KeyboardTest : Instrumentation() {
                 view.editor(false,"Done",true)
             }
             fun rect(id:Int):android.graphics.Rect {
-                val out=android.graphics.Rect();runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.getBoundsInParent(out) };return out
+                val out=android.graphics.Rect();runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.boundsIn(view,out) };return out
             }
             fun event(action:Int,ids:IntArray,positions:List<android.graphics.Rect>) {
                 val props=ids.map { id -> MotionEvent.PointerProperties().apply { this.id=id;toolType=MotionEvent.TOOL_TYPE_FINGER } }.toTypedArray()
@@ -1619,7 +1633,7 @@ class KeyboardTest : Instrumentation() {
             SystemClock.sleep(150); waitForIdleSync()
             fun localLetter():android.graphics.Rect {
                 val rect=android.graphics.Rect()
-                runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.getBoundsInParent(rect) }
+                runOnMainSync { view.accessibilityNodeProvider.createAccessibilityNodeInfo(12)!!.boundsIn(view,rect) }
                 return rect
             }
             val initial = bounds(42); val letter = localLetter()
@@ -1945,7 +1959,7 @@ class KeyboardTest : Instrumentation() {
                         } catch(error:Throwable) { failure=error }
                         finally { done.countDown() }
                     }
-                    engine!!.request(before+boundary) { }
+                    engine.request(before+boundary) { }
                 }
                 check(done.await(20,java.util.concurrent.TimeUnit.SECONDS)) { "Punctuation correction timed out" }
                 failure?.let { throw it }

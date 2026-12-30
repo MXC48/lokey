@@ -6,6 +6,7 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 
+@android.annotation.SuppressLint("ViewConstructor")
 class DownloadProgress(context:Context,accent:Int,muted:Int,size:Float=12f,private val compact:Boolean=false):LinearLayout(context) {
     private fun dp(value:Int)=(value*resources.displayMetrics.density).toInt()
     private val label=TextView(context).apply { textSize=size;setTextColor(muted);gravity=android.view.Gravity.CENTER_VERTICAL }

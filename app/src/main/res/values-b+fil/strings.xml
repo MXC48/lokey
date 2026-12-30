@@ -316,7 +316,7 @@
     <string name="ui_prediction">"Hula"</string>
     <string name="ui_prediction_correction">"Hula at pagwawasto"</string>
     <string name="ui_prediction_and_dictation_running_locally">"Prediksyon at pagdidikta, tumatakbo nang lokal."</string>
-    <string name="ui_preparing_keycap_image">"Inihahanda ang larawan ng keycap..."</string>
+    <string name="ui_preparing_keycap_image">"Inihahanda ang larawan ng keycap…"</string>
     <string name="ui_preset_name">"Preset na pangalan"</string>
     <string name="ui_primary_function">"Pangunahing function"</string>
     <string name="ui_primary_text">"Pangunahing teksto"</string>
@@ -425,7 +425,7 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Pindutin ang mga keyboard key upang ihambing ang press at return."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Mga tradisyunal na karakter; opsyonal na mga tono ng Jyutping, o mga code ng hugis"</string>
     <string name="ui_transcribing">"Ginagawang teksto ang audio"</string>
-    <string name="ui_transcribing_on_device">"Pag-transcribe sa device..."</string>
+    <string name="ui_transcribing_on_device">"Pag-transcribe sa device…"</string>
     <string name="ui_transcription_failed">"Nabigo ang transkripsyon"</string>
     <string name="ui_translate">"Isalin"</string>
     <string name="ui_translate_to">"Isalin sa"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Burahin ang lahat ng naitalang istatistika?"</string>
     <string name="ui_best_speed">"Pinakamahusay na resulta sa bilis"</string>
     <string name="ui_speed_goal" formatted="false">"Kailangan ng 90% na katumpakan para sa rekord"</string>
-    <string name="ui_combo">"Sunod-sunod"</string>
+    <string name="ui_combo">"Sunod-sunod %1$s"</string>
     <string name="ui_next_goal">"Susunod na layunin · %1$s"</string>
 </resources>

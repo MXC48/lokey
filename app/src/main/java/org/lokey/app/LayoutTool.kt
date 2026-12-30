@@ -12,6 +12,7 @@ import android.widget.PopupWindow
 import android.widget.ScrollView
 import android.widget.Switch
 
+@android.annotation.SuppressLint("ViewConstructor")
 internal class LayoutTool(context:Context,private val prefs:Prefs,private val close:()->Unit):LinearLayout(context) {
     private companion object {
         val regions=mapOf(

@@ -37,7 +37,9 @@ object InsetsChecks {
                 val activity=test.startActivitySync(Intent().setClass(context,screen.type).putExtra("page",screen.page).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
                 try {
                     test.runOnMainSync {
-                        activity.window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+                        val window=activity.window
+                        val adjust=window.attributes.softInputMode and android.view.WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST
+                        window.setSoftInputMode(adjust or android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
                         activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0).apply { isFocusableInTouchMode=true;requestFocus() }
                     }
                     var ready=false;var state="";val until=SystemClock.uptimeMillis()+15000

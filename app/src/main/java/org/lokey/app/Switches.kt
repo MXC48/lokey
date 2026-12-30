@@ -1,6 +1,6 @@
 package org.lokey.app
 
-import android.os.VibrationEffect.Composition
+import org.lokey.app.Switches.Primitive.*
 
 object Switches {
     data class Profile(val id:String,val name:String,val kind:String,val feel:String,val down:List<String> = emptyList(),val up:List<String> = emptyList()) {
@@ -17,18 +17,19 @@ object Switches {
         Profile("razer_green","Razer Green","Clicky","A sharp, bright click with a defined tactile bump.",List(3) { "razer-green-down-${it+1}.wav" }),
         Profile("topre","Topre 45g","Soft dome","A soft, rounded dome press and a deep thock.",List(4) { "topre-down-${it+1}.mp3" },listOf("topre-up-1.mp3"))
     )
-    data class Pulse(val primitive:Int,val scale:Float,val delay:Int=0)
+    enum class Primitive(val duration:Long) { LOW_TICK(6), TICK(8), CLICK(10) }
+    data class Pulse(val primitive:Primitive,val scale:Float,val delay:Int=0)
     fun pulses(profile:String,down:Boolean):List<Pulse> {
-        if(!down) return listOf(Pulse(Composition.PRIMITIVE_LOW_TICK,when(profile) { "cherry_blue","razer_green" -> .35f;"kailh_box_jade" -> .5f;"holy_panda" -> .27f;"topre" -> .12f;else -> .18f }))
+        if(!down) return listOf(Pulse(LOW_TICK,when(profile) { "cherry_blue","razer_green" -> .35f;"kailh_box_jade" -> .5f;"holy_panda" -> .27f;"topre" -> .12f;else -> .18f }))
         return when(profile) {
-            "gateron_brown" -> listOf(Pulse(Composition.PRIMITIVE_TICK,.55f),Pulse(Composition.PRIMITIVE_LOW_TICK,.3f,5))
-            "cherry_brown" -> listOf(Pulse(Composition.PRIMITIVE_TICK,.7f),Pulse(Composition.PRIMITIVE_LOW_TICK,.4f,4))
-            "cherry_blue" -> listOf(Pulse(Composition.PRIMITIVE_CLICK,.8f),Pulse(Composition.PRIMITIVE_TICK,.35f,3))
-            "holy_panda" -> listOf(Pulse(Composition.PRIMITIVE_CLICK,.85f),Pulse(Composition.PRIMITIVE_LOW_TICK,.52f,4))
-            "kailh_box_jade" -> listOf(Pulse(Composition.PRIMITIVE_CLICK,1f),Pulse(Composition.PRIMITIVE_CLICK,.5f,6))
-            "razer_green" -> listOf(Pulse(Composition.PRIMITIVE_CLICK,.65f),Pulse(Composition.PRIMITIVE_TICK,.45f,2))
-            "topre" -> listOf(Pulse(Composition.PRIMITIVE_LOW_TICK,.4f),Pulse(Composition.PRIMITIVE_LOW_TICK,.15f,5))
-            else -> listOf(Pulse(Composition.PRIMITIVE_LOW_TICK,.48f))
+            "gateron_brown" -> listOf(Pulse(TICK,.55f),Pulse(LOW_TICK,.3f,5))
+            "cherry_brown" -> listOf(Pulse(TICK,.7f),Pulse(LOW_TICK,.4f,4))
+            "cherry_blue" -> listOf(Pulse(CLICK,.8f),Pulse(TICK,.35f,3))
+            "holy_panda" -> listOf(Pulse(CLICK,.85f),Pulse(LOW_TICK,.52f,4))
+            "kailh_box_jade" -> listOf(Pulse(CLICK,1f),Pulse(CLICK,.5f,6))
+            "razer_green" -> listOf(Pulse(CLICK,.65f),Pulse(TICK,.45f,2))
+            "topre" -> listOf(Pulse(LOW_TICK,.4f),Pulse(LOW_TICK,.15f,5))
+            else -> listOf(Pulse(LOW_TICK,.48f))
         }
     }
     fun gain(profile:String)=when(profile) { "topre" -> 2.4f;"kailh_box_jade" -> 1.6f;"holy_panda" -> 1.2f;"razer_green" -> .8f;else -> 1f }

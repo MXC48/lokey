@@ -302,7 +302,7 @@
     <string name="ui_private_field_prediction_paused">"PRIVATE FIELD · PREDICTION PAUSED"</string>
     <string name="ui_paper">"Paper"</string>
     <string name="ui_paste_1_s">"Paste: %1$s"</string>
-    <string name="ui_personal_best_1_1f_wpm_2_d_character_combo">"Personal best %1$.1f WPM · %2$d character combo"</string>
+    <string name="ui_personal_best_1_1f_wpm_2_d_character_combo">"Personal best %1$.1f WPM · %2$d-character combo"</string>
     <string name="ui_pin_clip">"Pin clip"</string>
     <string name="ui_pink">"Pink"</string>
     <string name="ui_pinned">"Pinned"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Delete all recorded statistics?"</string>
     <string name="ui_best_speed">"Best speed test"</string>
     <string name="ui_speed_goal" formatted="false">"Hit 90% accuracy to set a record"</string>
-    <string name="ui_combo">"Combo"</string>
+    <string name="ui_combo">"Combo %1$s"</string>
     <string name="ui_next_goal">"Next goal · %1$s"</string>
 </resources>

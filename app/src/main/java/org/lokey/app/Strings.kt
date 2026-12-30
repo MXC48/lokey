@@ -341,7 +341,7 @@ object Strings {
         "PRIVATE FIELD · PREDICTION PAUSED" to R.string.ui_private_field_prediction_paused,
         "Paper" to R.string.ui_paper,
         "Paste: %1\$s" to R.string.ui_paste_1_s,
-        "Personal best %1\$.1f WPM · %2\$d character combo" to R.string.ui_personal_best_1_1f_wpm_2_d_character_combo,
+        "Personal best %1\$.1f WPM · %2\$d-character combo" to R.string.ui_personal_best_1_1f_wpm_2_d_character_combo,
         "Pin clip" to R.string.ui_pin_clip,
         "Pink" to R.string.ui_pink,
         "Pinned" to R.string.ui_pinned,

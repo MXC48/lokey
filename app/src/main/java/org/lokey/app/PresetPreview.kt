@@ -16,6 +16,7 @@ internal fun previewKeyboard(context:Context,prefs:Prefs)=KeyboardView(context,p
         override fun feedback(key:String,down:Boolean) { }
     }).apply { editor(false,"↵",false) }
 
+@android.annotation.SuppressLint("ViewConstructor")
 class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeightDp:Int=Int.MAX_VALUE,design:DesignPresets.Design?=null,thumbnail:Boolean=false,selected:()->Unit):FrameLayout(context) {
     private val fullWidth=resources.displayMetrics.widthPixels
     private val fullHeight=if(thumbnail) thumbnailHeight(fullWidth) else (325*resources.displayMetrics.density).toInt()

@@ -64,7 +64,7 @@ object LocalChecks {
                     .put("expected",case.getJSONArray("expected")).put("service",JSONArray(answer!!.words)).put("service_ms",baselineMs).put("first_ms",firstMs)
                     .put("candidate",JSONArray(value?.words ?: emptyList<String>())).put("candidate_core_ms",(SystemClock.elapsedRealtimeNanos()-at)/1e6)
                     .put("detected",language.code).put("letters",JSONArray(value?.letters?.toList() ?: emptyList<Float>())))
-                check(!answer!!.neural)
+                check(!answer.neural)
                 if(case.getString("id")=="en-prefix-1") adaptive=answer
             }
             for(i in 0 until fixture.getJSONArray("correction").length()) {
@@ -110,10 +110,10 @@ object LocalChecks {
                 })
                 view.measure(View.MeasureSpec.makeMeasureSpec(1080,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(0,View.MeasureSpec.UNSPECIFIED))
                 view.layout(0,0,view.measuredWidth,view.measuredHeight);view.editor(false,"Done",false)
-                val original=Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(13)!!.getBoundsInParent(original)
+                val original=Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(13)!!.boundsIn(view,original)
                 val result=adaptive!!;check(result.letters['r'-'a']>.5f)
                 view.prediction(result.words,result.letters,result.letters.any { it>0f },result.language)
-                val expanded=Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(13)!!.getBoundsInParent(expanded)
+                val expanded=Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(13)!!.boundsIn(view,expanded)
                 check(expanded.width()>original.width()) { "Dictionary prior did not enlarge likely R" }
             }
             Runtime.getRuntime().gc();SystemClock.sleep(100)

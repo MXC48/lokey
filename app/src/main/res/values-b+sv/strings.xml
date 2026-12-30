@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"Nedladdning misslyckades · "</string>
     <string name="ui_download_models">"Ladda ner modeller"</string>
     <string name="ui_download_status_1_s">"Nedladdningsstatus: %1$s"</string>
-    <string name="ui_downloading">"Laddar ner..."</string>
+    <string name="ui_downloading">"Laddar ner…"</string>
     <string name="ui_drag_to_resize_1_s">"Dra för att ändra storlek · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"Släpp i slutet av raden %1$s"</string>
     <string name="ui_every_character_counts">"VARJE TECKEN RÄKNAS."</string>
@@ -316,7 +316,7 @@
     <string name="ui_prediction">"Förutsägelse"</string>
     <string name="ui_prediction_correction">"Förutsägelse &amp; korrigering"</string>
     <string name="ui_prediction_and_dictation_running_locally">"Förutsägelse och diktering, körs lokalt."</string>
-    <string name="ui_preparing_keycap_image">"Förbereder knappbild..."</string>
+    <string name="ui_preparing_keycap_image">"Förbereder knappbild…"</string>
     <string name="ui_preset_name">"Förinställt namn"</string>
     <string name="ui_primary_function">"Primär funktion"</string>
     <string name="ui_primary_text">"Primär text"</string>
@@ -425,11 +425,11 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Peka på tangentbordstangenterna för att jämföra tryck och återgå."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Traditionella karaktärer; valfria Jyutping-toner eller formkoder"</string>
     <string name="ui_transcribing">"Transkribering"</string>
-    <string name="ui_transcribing_on_device">"Transkriberar på enheten..."</string>
+    <string name="ui_transcribing_on_device">"Transkriberar på enheten…"</string>
     <string name="ui_transcription_failed">"Transkriptionen misslyckades"</string>
     <string name="ui_translate">"Översätt"</string>
     <string name="ui_translate_to">"Översätt till"</string>
-    <string name="ui_translating">"Översätter..."</string>
+    <string name="ui_translating">"Översätter…"</string>
     <string name="ui_translation_appears_in_your_app">"Översättning visas i din app"</string>
     <string name="ui_translation_failed_try_again">"Översättning misslyckades. Försök igen."</string>
     <string name="ui_translation_is_too_long">"Översättningen är för lång"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Radera all sparad statistik?"</string>
     <string name="ui_best_speed">"Bästa hastighetstest"</string>
     <string name="ui_speed_goal" formatted="false">"Nå 90 % träffsäkerhet för att sätta rekord"</string>
-    <string name="ui_combo">"Svit"</string>
+    <string name="ui_combo">"Svit %1$s"</string>
     <string name="ui_next_goal">"Nästa mål · %1$s"</string>
 </resources>

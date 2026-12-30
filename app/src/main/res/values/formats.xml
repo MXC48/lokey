@@ -1,0 +1,9 @@
+<resources>
+    <string name="selected_model" translatable="false">"✓  %1$s"</string>
+    <string name="selected_language" translatable="false">"%1$s  ✓"</string>
+    <string name="flag_label" translatable="false">"%1$s  %2$s"</string>
+    <string name="palette_title" translatable="false">"%1$s · %2$s"</string>
+    <string name="key_width_factor" translatable="false">%1$s×</string>
+    <string name="speed_position" translatable="false">%1$s / %2$s</string>
+    <string name="speed_multiplier" translatable="false">×%1$s</string>
+</resources>

@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"فشل التنزيل · "</string>
     <string name="ui_download_models">"تنزيل النماذج"</string>
     <string name="ui_download_status_1_s">"حالة التنزيل: %1$s"</string>
-    <string name="ui_downloading">"جاري التحميل..."</string>
+    <string name="ui_downloading">"جاري التحميل…"</string>
     <string name="ui_drag_to_resize_1_s">"اسحب لتغيير الحجم · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"قم بالإسقاط في نهاية الصف %1$s"</string>
     <string name="ui_every_character_counts">"كل حرف مهم."</string>
@@ -316,7 +316,7 @@
     <string name="ui_prediction">"التنبؤ"</string>
     <string name="ui_prediction_correction">"التنبؤ والتصحيح"</string>
     <string name="ui_prediction_and_dictation_running_locally">"التنبؤ والإملاء، يعمل محليا."</string>
-    <string name="ui_preparing_keycap_image">"جارٍ تحضير صورة غطاء المفاتيح..."</string>
+    <string name="ui_preparing_keycap_image">"جارٍ تحضير صورة غطاء المفاتيح…"</string>
     <string name="ui_preset_name">"الاسم المحدد مسبقًا"</string>
     <string name="ui_primary_function">"الوظيفة الأساسية"</string>
     <string name="ui_primary_text">"النص الأساسي"</string>
@@ -425,7 +425,7 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"المس مفاتيح لوحة المفاتيح لمقارنة الضغط والرجوع."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"الحروف التقليدية؛ نغمات Jyutping اختيارية، أو رموز الشكل"</string>
     <string name="ui_transcribing">"النسخ"</string>
-    <string name="ui_transcribing_on_device">"جاري النسخ على الجهاز..."</string>
+    <string name="ui_transcribing_on_device">"جاري النسخ على الجهاز…"</string>
     <string name="ui_transcription_failed">"فشل النسخ"</string>
     <string name="ui_translate">"ترجمة"</string>
     <string name="ui_translate_to">"ترجمة إلى"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"هل تريد حذف جميع الإحصاءات المسجلة؟"</string>
     <string name="ui_best_speed">"أفضل نتيجة لاختبار السرعة"</string>
     <string name="ui_speed_goal" formatted="false">"حقق دقة 90% لتسجيل رقم قياسي"</string>
-    <string name="ui_combo">"تتابع"</string>
+    <string name="ui_combo">"تتابع %1$s"</string>
     <string name="ui_next_goal">"الهدف التالي · %1$s"</string>
 </resources>

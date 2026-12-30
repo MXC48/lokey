@@ -69,7 +69,7 @@ object CustomizationUiChecks {
         fun keyboard()=views(main.window.decorView).filterIsInstance<KeyboardView>().first { it.chooseKey!=null }
         fun keyColor(index:Int) { test.runOnMainSync {
             val view=keyboard();val bounds=android.graphics.Rect()
-            view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.getBoundsInParent(bounds)
+            view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.boundsIn(view,bounds)
             val event=MotionEvent.obtain(0,0,MotionEvent.ACTION_UP,bounds.exactCenterX(),bounds.exactCenterY(),0)
             view.onTouchEvent(event);event.recycle()
         };test.waitForIdleSync() }
@@ -80,7 +80,7 @@ object CustomizationUiChecks {
                 val bitmap=android.graphics.Bitmap.createBitmap(view.width,view.height,android.graphics.Bitmap.Config.ARGB_8888)
                 view.draw(android.graphics.Canvas(bitmap))
                 for(index in listOf(0,10,20,29,37,38,40,42)) {
-                    val bounds=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.getBoundsInParent(bounds)
+                    val bounds=android.graphics.Rect();view.accessibilityNodeProvider.createAccessibilityNodeInfo(index)!!.boundsIn(view,bounds)
                     val expected=if(index==42) KeyboardTheme.colors(prefs).accent else color
                     // A single pixel can land on the label or an alternate in a compact preview.
                     var matches=0

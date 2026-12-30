@@ -4,6 +4,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.*
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -23,6 +24,7 @@ import kotlin.math.roundToInt
 internal val keyboardTools=listOf("clipboard" to "Clipboard","translate" to "Translate","layout" to "Layout","emoji" to "Emoji","apps" to "Apps")
 
 
+@android.annotation.SuppressLint("ViewConstructor")
 class KeyboardView(context: Context, private val prefs: Prefs, private val listener: Listener, private val allowLayoutSwitch:Boolean=false) : View(context) {
     private companion object {
         const val layoutSwitchCode="layout_switch"
@@ -1056,6 +1058,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         }
     }
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if(!isEnabled) return super.onTouchEvent(event)
         selectPreview?.let { if(event.actionMasked==MotionEvent.ACTION_UP) it();return true }
         chooseKey?.let { choose ->
             if(event.actionMasked==MotionEvent.ACTION_UP) hit(event.x,event.y)?.let { choose(it.custom?.id ?: it.code) }
@@ -1275,9 +1278,28 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     override fun onDetachedFromWindow() { main.removeCallbacks(idle); idleAnimation?.cancel(); if (voiceState.isNotEmpty()) cancelRecording(); cancelTouches(); super.onDetachedFromWindow() }
     override fun performClick(): Boolean { super.performClick(); return true }
     override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider = object : AccessibilityNodeProvider() {
+        private fun node(id:Int):AccessibilityNodeInfo =
+            if(Build.VERSION.SDK_INT>=30) AccessibilityNodeInfo(this@KeyboardView,id)
+            else @Suppress("DEPRECATION") AccessibilityNodeInfo.obtain(this@KeyboardView,id)
+
+        private fun button(id:Int,bounds:RectF,label:String)=node(id).apply {
+            setParent(this@KeyboardView)
+            packageName=context.packageName
+            className="android.widget.Button"
+            contentDescription=label
+            isEnabled=true;isClickable=true;isVisibleToUser=true
+            val rect=Rect()
+            bounds.roundOut(rect)
+            val position=IntArray(2)
+            getLocationOnScreen(position)
+            rect.offset(position[0],position[1])
+            setBoundsInScreen(rect)
+            addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+        }
+
         override fun createAccessibilityNodeInfo(id: Int): AccessibilityNodeInfo? {
             speechRects()
-            if (id == View.NO_ID) return AccessibilityNodeInfo.obtain(this@KeyboardView).apply {
+            if (id == View.NO_ID) return node(id).apply {
                 className = "android.inputmethodservice.KeyboardView"
                 keys.indices.forEach { addChild(this@KeyboardView, it) }
                 if (!toolsOpen && suggestionsVisible && voiceState.isEmpty() && resize?.held != true) repeat(shownSuggestions) { addChild(this@KeyboardView,1000+it) }
@@ -1285,66 +1307,44 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 if(!toolsOpen && moreCandidates && suggestionsVisible) addChild(this@KeyboardView,1004)
                 speechBounds.indices.filter { !speechBounds[it].isEmpty }.forEach { addChild(this@KeyboardView,3000+it) }
             }
-            if(id in 3000..3001 && !speechBounds[id-3000].isEmpty) return AccessibilityNodeInfo.obtain().apply {
-                setSource(this@KeyboardView,id);setParent(this@KeyboardView);packageName=context.packageName
-                className="android.widget.Button";contentDescription=context.tr(if(!listening) "Start recording" else if(id==3000) "Stop recording" else if(recordingPaused) "Resume recording" else "Pause recording")
-                isEnabled=true;isClickable=true;isFocusable=true;isVisibleToUser=true
-                val rect=Rect();speechBounds[id-3000].roundOut(rect);setBoundsInParent(rect)
-                val position=IntArray(2);getLocationOnScreen(position);rect.offset(position[0],position[1]);setBoundsInScreen(rect)
-                addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+            if(id in 3000..3001 && !speechBounds[id-3000].isEmpty) {
+                val label=if(!listening) "Start recording" else if(id==3000) "Stop recording" else if(recordingPaused) "Resume recording" else "Pause recording"
+                return button(id,speechBounds[id-3000],context.tr(label)).apply { isFocusable=true }
             }
-            if(id-2000 in tools.indices && toolsOpen) return AccessibilityNodeInfo.obtain().apply {
-                setSource(this@KeyboardView,id);setParent(this@KeyboardView);packageName=context.packageName
-                className="android.widget.Button";contentDescription=context.tr(tools[id-2000].second)
-                isEnabled=true;isClickable=true;isVisibleToUser=true
-                val rect=Rect();toolBounds[id-2000].roundOut(rect);setBoundsInParent(rect)
-                val position=IntArray(2);getLocationOnScreen(position);rect.offset(position[0],position[1]);setBoundsInScreen(rect)
-                addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
-            }
-            if(!toolsOpen && id==1004 && moreCandidates && suggestionsVisible) return AccessibilityNodeInfo.obtain().apply {
-                setSource(this@KeyboardView,id);setParent(this@KeyboardView);packageName=context.packageName
-                className="android.widget.Button";contentDescription=context.tr("More candidates");isEnabled=true;isClickable=true;isVisibleToUser=true
-                val rect=Rect(width-dp(32f).toInt(),0,width,(46*unit()).toInt());setBoundsInParent(rect)
-                val location=IntArray(2);getLocationOnScreen(location);rect.offset(location[0],location[1]);setBoundsInScreen(rect)
-                addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
-            }
-            if (id in 1000..1003) {
-                if(toolsOpen || !suggestionsVisible || id-1000>=shownSuggestions) return null
-                val index = id - 1000
-                val word = suggestions[index]
+            if(id-2000 in tools.indices && toolsOpen)
+                return button(id,toolBounds[id-2000],context.tr(tools[id-2000].second))
+            if(!toolsOpen && id==1004 && moreCandidates && suggestionsVisible)
+                return button(id,RectF(width-dp(32f),0f,width.toFloat(),46*unit()),context.tr("More candidates"))
+            if(id in 1000..1003) {
+                val index=id-1000
+                if(toolsOpen || !suggestionsVisible || index>=shownSuggestions) return null
                 candidateRects()
-                return AccessibilityNodeInfo.obtain().apply {
-                    setSource(this@KeyboardView, id); setParent(this@KeyboardView)
-                    packageName = context.packageName; className = "android.widget.Button"; contentDescription = context.tr("Suggestion: %1\$s",word)
-                    isEnabled = true; isClickable = true; isVisibleToUser = voiceState.isEmpty() && resize?.held != true
-                    val rect = Rect(); candidateBounds[index].roundOut(rect); setBoundsInParent(rect)
-                    val location = IntArray(2); getLocationOnScreen(location); rect.offset(location[0],location[1]); setBoundsInScreen(rect)
-                    addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+                return button(id,candidateBounds[index],context.tr("Suggestion: %1\$s",suggestions[index])).apply {
+                    isVisibleToUser=voiceState.isEmpty() && resize?.held!=true
                 }
             }
-            val key = keys.getOrNull(id)
-            if (key == null) return null
-            return AccessibilityNodeInfo.obtain().apply {
-                setSource(this@KeyboardView, id); setParent(this@KeyboardView)
-                packageName = context.packageName; className = "android.widget.Button"
-                contentDescription = when (key.code) {
-                    "shift" -> if (caps) context.tr("Caps lock on") else if (shift) context.tr("Shift on for next letter") else context.tr("Shift off")
-                    "space" -> when(spaceAction) {
-                        SpacebarAction.Cursor -> context.tr("Space, hold to move cursor")
-                        SpacebarAction.Prediction -> context.tr("Space")+", "+context.tr(spaceAction.help)
-                        SpacebarAction.Dictation -> context.tr("Space")+", "+context.tr(spaceAction.caption)
-                    }
-                    "delete" -> context.tr("Backspace, hold to keep deleting")
-                    layoutSwitchCode -> context.tr("Switch language")
-                    "\u200c" -> context.tr("Half space")
-                    "enter" -> if (listening) context.tr("Stop recording") else if (voiceState.isNotEmpty()) context.tr("Transcribing") else if(speechAllowed) context.tr("%1\$s, hold to record, slide up to lock",actionName(key.label)) else actionName(key.label)
-                    else -> secondaryLabel(key).let { if(it.isBlank()) key.label else context.tr("%1\$s, hold for %2\$s",key.label,it) }
+            val key=keys.getOrNull(id) ?: return null
+            val label=when(key.code) {
+                "shift" -> if (caps) context.tr("Caps lock on") else if (shift) context.tr("Shift on for next letter") else context.tr("Shift off")
+                "space" -> when(spaceAction) {
+                    SpacebarAction.Cursor -> context.tr("Space, hold to move cursor")
+                    SpacebarAction.Prediction -> context.tr("Space")+", "+context.tr(spaceAction.help)
+                    SpacebarAction.Dictation -> context.tr("Space")+", "+context.tr(spaceAction.caption)
                 }
-                if(key.edit==KeyEvent.KEYCODE_CTRL_LEFT) { isCheckable=true;isChecked=ctrl }
-                isEnabled = true; isClickable = true; isFocusable = true; isVisibleToUser = true
-                val r = Rect(); key.rect.roundOut(r); setBoundsInParent(r)
-                val location = IntArray(2); getLocationOnScreen(location); r.offset(location[0], location[1]); setBoundsInScreen(r)
-                addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+                "delete" -> context.tr("Backspace, hold to keep deleting")
+                layoutSwitchCode -> context.tr("Switch language")
+                "\u200c" -> context.tr("Half space")
+                "enter" -> if (listening) context.tr("Stop recording") else if (voiceState.isNotEmpty()) context.tr("Transcribing") else if(speechAllowed) context.tr("%1\$s, hold to record, slide up to lock",actionName(key.label)) else actionName(key.label)
+                else -> secondaryLabel(key).let { if(it.isBlank()) key.label else context.tr("%1\$s, hold for %2\$s",key.label,it) }
+            }
+            return button(id,key.rect,label).apply {
+                if(key.edit==KeyEvent.KEYCODE_CTRL_LEFT) {
+                    isCheckable=true
+                    if(Build.VERSION.SDK_INT>=36)
+                        setChecked(if(ctrl) AccessibilityNodeInfo.CHECKED_STATE_TRUE else AccessibilityNodeInfo.CHECKED_STATE_FALSE)
+                    else @Suppress("DEPRECATION") setChecked(ctrl)
+                }
+                isFocusable=true
                 addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_ACCESSIBILITY_FOCUS)
                 if(key.code==layoutSwitchCode) {
                     isLongClickable=true
@@ -1355,7 +1355,9 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         override fun performAction(id: Int, action: Int, args: Bundle?): Boolean {
             if(action==AccessibilityNodeInfo.ACTION_CLICK && id in 3000..3001) { speechRects();return !speechBounds[id-3000].isEmpty && speechAction(id-3000) }
             if (action == AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS) {
-                val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED)
+                val type=AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
+                val event=if(Build.VERSION.SDK_INT>=30) AccessibilityEvent(type)
+                    else @Suppress("DEPRECATION") AccessibilityEvent.obtain(type)
                 event.setSource(this@KeyboardView, id); parent?.requestSendAccessibilityEvent(this@KeyboardView, event); return true
             }
             if(action==AccessibilityNodeInfo.ACTION_CLICK && id==1004 && moreCandidates && suggestionsVisible) { listener.moreCandidates();return true }

@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"記録した統計をすべて削除しますか？"</string>
     <string name="ui_best_speed">"速度テストの最高記録"</string>
     <string name="ui_speed_goal" formatted="false">"正確さ90%以上で記録に挑戦"</string>
-    <string name="ui_combo">"コンボ"</string>
+    <string name="ui_combo">"コンボ %1$s"</string>
     <string name="ui_next_goal">"次の目標 · %1$s"</string>
 </resources>

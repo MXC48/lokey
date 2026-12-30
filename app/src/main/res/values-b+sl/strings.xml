@@ -150,7 +150,7 @@
     <string name="ui_download_failed_d7a718e">"Prenos ni uspel · "</string>
     <string name="ui_download_models">"Prenos modelov"</string>
     <string name="ui_download_status_1_s">"Stanje prenosa: %1$s"</string>
-    <string name="ui_downloading">"Prenašanje ..."</string>
+    <string name="ui_downloading">"Prenašanje …"</string>
     <string name="ui_drag_to_resize_1_s">"Povlecite za spremembo velikosti · %1$s%%"</string>
     <string name="ui_drop_at_end_of_row_1_s">"Spustite na koncu vrstice %1$s"</string>
     <string name="ui_every_character_counts">"VSAK ZNAK ŠTEJE."</string>
@@ -425,11 +425,11 @@
     <string name="ui_touch_the_keys_to_compare_press_and_return">"Dotaknite se tipk na tipkovnici, da primerjate pritisk in povratek."</string>
     <string name="ui_traditional_characters_optional_jyutping_tones_or_shape_codes">"Tradicionalni znaki; izbirni toni Jyutping ali kode oblik"</string>
     <string name="ui_transcribing">"Transkripcija"</string>
-    <string name="ui_transcribing_on_device">"Prepisovanje v napravi ..."</string>
+    <string name="ui_transcribing_on_device">"Prepisovanje v napravi …"</string>
     <string name="ui_transcription_failed">"Transkripcija ni uspela"</string>
     <string name="ui_translate">"Prevedi"</string>
     <string name="ui_translate_to">"Prevedi v"</string>
-    <string name="ui_translating">"Prevajanje ..."</string>
+    <string name="ui_translating">"Prevajanje …"</string>
     <string name="ui_translation_appears_in_your_app">"Prevod se prikaže v vaši aplikaciji"</string>
     <string name="ui_translation_failed_try_again">"Prevod ni uspel. poskusi ponovno"</string>
     <string name="ui_translation_is_too_long">"Prevod je predolg"</string>
@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Izbrišem vse zabeležene statistične podatke?"</string>
     <string name="ui_best_speed">"Najboljši rezultat preizkusa hitrosti"</string>
     <string name="ui_speed_goal" formatted="false">"Za rekord potrebuješ 90 % natančnost"</string>
-    <string name="ui_combo">"Niz"</string>
+    <string name="ui_combo">"Niz %1$s"</string>
     <string name="ui_next_goal">"Naslednji cilj · %1$s"</string>
 </resources>

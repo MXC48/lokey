@@ -576,6 +576,6 @@
     <string name="ui_reset_statistics_message">"Alle erfassten Statistiken löschen?"</string>
     <string name="ui_best_speed">"Bester Tempotest"</string>
     <string name="ui_speed_goal" formatted="false">"90 % Genauigkeit für einen Rekord"</string>
-    <string name="ui_combo">"Serie"</string>
+    <string name="ui_combo">"Serie %1$s"</string>
     <string name="ui_next_goal">"Nächstes Ziel · %1$s"</string>
 </resources>

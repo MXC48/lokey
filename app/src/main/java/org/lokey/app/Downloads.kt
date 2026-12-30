@@ -29,7 +29,7 @@ object Downloads {
     private val callbacks=HashMap<String,MutableList<(String?)->Unit>>()
     private fun store(context:Context)=context.getSharedPreferences("downloads",Context.MODE_PRIVATE)
     @Synchronized internal fun pending(context:Context)=store(context).getString("queue","").orEmpty().split('\n').filter { it.isNotBlank() }
-    @Synchronized internal fun remove(context:Context,key:String) { store(context).edit().putString("queue",pending(context).filter { it!=key }.joinToString("\n")).commit() }
+    @Synchronized internal fun remove(context:Context,key:String) { store(context).edit().putString("queue",pending(context).filter { it!=key }.joinToString("\n")).apply() }
     fun state(context:Context,key:String)=states[key] ?: if(key in pending(context)) State("Queued",active=true) else null
     fun deleting(key:String)=key in deleting
     @Synchronized internal fun beginDelete(context:Context,keys:List<String>):Boolean {
@@ -47,7 +47,8 @@ object Downloads {
         val job=JobInfo.Builder(key.hashCode(),ComponentName(context,DownloadService::class.java))
             .setExtras(PersistableBundle().apply { putString("key",key) })
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true)
-        if(Build.VERSION.SDK_INT>=31) job.setExpedited(true) else job.setImportantWhileForeground(true)
+        if(Build.VERSION.SDK_INT>=31) job.setExpedited(true)
+        else @Suppress("DEPRECATION") job.setImportantWhileForeground(true)
         if(scheduler.schedule(job.build())==JobScheduler.RESULT_SUCCESS) return
         if(Build.VERSION.SDK_INT>=31) job.setExpedited(false)
         check(scheduler.schedule(job.build())==JobScheduler.RESULT_SUCCESS) { "Could not schedule download" }
@@ -61,7 +62,7 @@ object Downloads {
         callbacks.getOrPut(key) { ArrayList() }.add(complete)
         if(key !in pending(context)) {
             states[key]=State("Queued",active=true)
-            store(context).edit().putString("queue",(pending(context)+key).joinToString("\n")).commit()
+            store(context).edit().putString("queue",(pending(context)+key).joinToString("\n")).apply()
         }
         try { schedule(context,key) }
         catch(error:Exception) { remove(context,key);finish(key,error.message ?: "Could not start download") }

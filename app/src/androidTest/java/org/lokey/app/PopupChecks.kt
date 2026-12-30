@@ -41,7 +41,7 @@ object PopupChecks {
         } }
         fun select(id:Int,options:List<String>,index:Int,shot:String?=null) {
             val rect=Rect()
-            test.runOnMainSync { typed.clear();view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.getBoundsInParent(rect) }
+            test.runOnMainSync { typed.clear();view.accessibilityNodeProvider.createAccessibilityNodeInfo(id)!!.boundsIn(view,rect) }
             val start=SystemClock.uptimeMillis();val x=rect.exactCenterX();val y=rect.exactCenterY()
             fun event(action:Int,at:Float=x) { test.runOnMainSync {
                 check(at>=0f && at<view.width) { "Selection left the screen: $at" }

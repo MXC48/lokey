@@ -113,7 +113,7 @@ object SetupChecks {
                 val launcher=test.startActivitySync(Intent().setClass(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
                 activity=test.waitForMonitorWithTimeout(monitor,8000) ?: error("First run did not open setup")
                 test.removeMonitor(monitor);check(launcher.isFinishing || launcher.isDestroyed)
-                val setup=activity!!;focus(test,setup)
+                val setup=activity;focus(test,setup)
                 test.runOnMainSync {
                     check((find(setup.window.decorView,"Privacy policy",byText=true) as TextView).compoundDrawablesRelative[0] is FeelIcon)
                     check(find(setup.window.decorView,"Automatic keyboard layout")==null)
@@ -144,7 +144,7 @@ object SetupChecks {
                 val home=test.addMonitor(MainActivity::class.java.name,null,false)
                 test.runOnMainSync { (find(setup.window.decorView,"Skip model downloads") ?: find(setup.window.decorView,"Setup continue"))!!.performClick() }
                 activity=test.waitForMonitorWithTimeout(home,8000) ?: error("Setup did not finish")
-                test.removeMonitor(home);focus(test,activity!!)
+                test.removeMonitor(home);focus(test,activity)
                 check(prefs.setupComplete && prefs.model=="qwen" && prefs.speechModel=="qwen_asr")
                 test.runOnMainSync { activity!!.finish() };activity=null
                 prefs.layout="auto";prefs.setupLanguage="English"
@@ -157,7 +157,7 @@ object SetupChecks {
             activity=test.startActivitySync(Intent().setClass(context,LanguageActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
             focus(test,activity!!)
             test.runOnMainSync {
-                val root=activity!!.window.decorView
+                val root=activity.window.decorView
                 val search=find(root,"Search supported languages") as EditText
                 search.setText("Italian")
                 fun list(view:View):ListView? { if(view is ListView) return view;if(view is ViewGroup) for(i in 0 until view.childCount) list(view.getChildAt(i))?.let { return it };return null }
@@ -173,9 +173,9 @@ object SetupChecks {
                 check(rows.adapter.count==all.size)
                 check(find(root,"All languages",byText=true)==null && find(root,"Key gaps",byText=true)==null)
             }
-            capture(test,context,activity!!,"supported-languages")
+            capture(test,context,activity,"supported-languages")
             if(Build.VERSION.SDK_INT>=29) test.runOnMainSync {
-                val root=activity!!.window.decorView
+                val root=activity.window.decorView
                 check(find(root,"Coverage sources",byText=true)!!.performClick())
                 val sheet=WindowInspector.getGlobalWindowViews().single { find(it,"Close Language coverage")!=null }
                 for(label in listOf("LFM 2.5","Qwen 3.5","Parakeet v3","Qwen3 ASR")) {
