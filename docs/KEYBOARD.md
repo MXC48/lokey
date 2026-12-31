@@ -148,7 +148,8 @@ Turn on **Show language switch key** in **Feel → Keyboard layout** or **hold ?
 Hold ?123 → Layout to see your layout shortcuts in a grid with country and region flags. Your current layout is hidden and recently selected layouts appear first. The grid shows a saved Automatic shortcut under the name and flags of the layout it resolves to, once per layout. With no saved shortcuts, the grid starts empty for QWERTY Intl and Accent. For other layouts it starts with QWERTY Intl (dead keys). Tap a layout to switch and return to your text. Add layout shows layouts you can add to the grid. Hold a tile and choose Remove shortcut to take it off the grid. The layout remains available to add again.
 
 - QWERTY: Accent menus, Intl dead keys, Spanish ñ, Portuguese ç, Turkish letters/casing, and Vietnamese Telex.
-- AZERTY and QWERTZ: Latin accent alternatives remain available by hold or upward flick.
+- AZERTY: French accents come first in hold menus and upward flicks (é before è on E, à â æ on A, ô œ on O, ù û ü on U, î ï on I, ç on C, ÿ on Y), following FUTO Keyboard and HeliBoard. The third row ends with an apostrophe key: hold it for ‘ ’ “ ” « », and Shift types ?. Hold a top-row letter for its digit (A → 1 … P → 0), as on FUTO Keyboard.
+- QWERTZ: Latin accent alternatives remain available by hold or upward flick.
 - Cyrillic: Russian and Ukrainian variants share held alternatives, including ё, є, і, ї and ґ.
 - Arabic script: Arabic and Persian variants share language-specific letters and native marks. Persian includes a half-space key.
 - Greek: native keys with held tonos and dialytika alternatives.
