@@ -52,7 +52,7 @@ object CustomLayouts {
         fun key(value:String):Key {
             val alternates=source.variants(value).ifEmpty {
                 if(source.latin && !source.phonetic && source.composer!="dead") value.singleOrNull()?.let { LatinAccents.options(it,prefs.setupLanguage) }.orEmpty() else emptyList()
-            }
+            }+source.extraAlternates[value].orEmpty()
             return Key(primary=value,secondary=alternates)
         }
         fun action(value:String,width:Float=1.35f)=Key(action=value,width=width)
