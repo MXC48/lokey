@@ -8,7 +8,8 @@ object KeyboardLayouts {
         val id:String,val title:String,val rows:List<List<String>>,val language:String?=null,val latin:Boolean=true,
         val family:String=id,val variant:String="",val composer:String="",val cased:Boolean=true,
         val shifted:Map<String,String> = emptyMap(),val alternates:Map<String,List<String>> = emptyMap(),
-        val behaviorId:String=id,val keyRows:List<List<CustomLayouts.Key>> = emptyList()
+        val behaviorId:String=id,val keyRows:List<List<CustomLayouts.Key>> = emptyList(),
+        val extraAlternates:Map<String,List<String>> = emptyMap()
     ) {
         val dictionary get()=when(composer) {
             "pinyin","japanese","jyutping","cangjie","sucheng","wubi86","wubi98" -> "$composer.tsv"
@@ -54,7 +55,10 @@ object KeyboardLayouts {
         Layout("portuguese","Português · Portuguese",rows("qwertyuiop","asdfghjklç","zxcvbnm"),family="qwerty",variant="Portuguese",alternates=variants("a" to "áàâãä","e" to "éêèë","o" to "óôõòö")),
         Layout("turkish","Türkçe · Turkish",rows("qwertyuıopğü","asdfghjklşi","zxcvbnmöç"),family="qwerty",variant="Turkish"),
         Layout("vietnamese","Tiếng Việt · Vietnamese",latinRows,"Vietnamese",family="qwerty",variant="Vietnamese Telex",composer="vietnamese"),
-        Layout("azerty","AZERTY",rows("azertyuiop","qsdfghjklm","wxcvbn")),
+        // Disposition informed by FUTO Keyboard and HeliBoard: layout facts re-implemented, no code copied.
+        Layout("azerty","AZERTY",rows("azertyuiop","qsdfghjklm","wxcvbn'"),
+            shifted=mapOf("'" to "?"),alternates=variants("'" to "‘’“”«»"),
+            extraAlternates=variants("a" to "1","z" to "2","e" to "3","r" to "4","t" to "5","y" to "6","u" to "7","i" to "8","o" to "9","p" to "0")),
         Layout("qwertz","QWERTZ",rows("qwertzuiopü","asdfghjklöä","yxcvbnm")),
         Layout("cyrillic","Русский · Russian",rows("йцукенгшщзхъ","фывапролджэ","ячсмитьбю"),"Russian",false,"cyrillic","Russian",alternates=cyrillic),
         Layout("ukrainian","Українська · Ukrainian",rows("йцукенгшщзхї","фівапролджє","ячсмитьбюґ"),"Ukrainian",false,"cyrillic","Ukrainian",alternates=cyrillic),
