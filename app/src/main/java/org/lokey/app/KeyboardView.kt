@@ -149,9 +149,13 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     }
     private fun variants(code:String):List<String> {
         val native=if(numeric) emptyList() else layout.variants(code)
-        if(native.isNotEmpty()) return native
-        if(layout.composer=="dead") return emptyList()
-        return if(layout.latin && !layout.phonetic) code.singleOrNull()?.let { LatinAccents.options(it,accentLanguage ?: prefs.setupLanguage) }.orEmpty() else emptyList()
+        val base=when {
+            native.isNotEmpty() -> native
+            layout.composer=="dead" -> emptyList()
+            layout.latin && !layout.phonetic -> code.singleOrNull()?.let { LatinAccents.options(it,accentLanguage ?: prefs.setupLanguage) }.orEmpty()
+            else -> emptyList()
+        }
+        return base+layout.extraAlternates[code].orEmpty()
     }
     private fun secondaryLabel(key:Key):String {
         if(key.code=="symbols") return if(superSpace || superApps) "tools/super" else "tools"
